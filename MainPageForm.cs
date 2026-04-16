@@ -5,9 +5,9 @@ using SumeroAkkadian.CuneiformGenerator.Domain.Transliterators;
 
 namespace SumeroAkkadian.CuneiformGenerator
 {
-    public partial class Form1 : Form
+    public partial class MainPageForm : Form
     {
-        public Form1()
+        public MainPageForm()
         {
             InitializeComponent();
         }
@@ -23,26 +23,30 @@ namespace SumeroAkkadian.CuneiformGenerator
         {
             this.Refresh();
 
-            var cuneiformImages = AkkadianPersianTransliterator.Transliterate(rtbInputSpeech.Text);
-
+            var cuneiformUnicode = CuneiformTransliterator.TransliterateToUnicode(rtbInputSpeech.Text);
+            
             var englishImages =  LatinTransliterator.Transliterate(rtbInputSpeech.Text);
 
             var sindarinImages = DarkTongueSindarinTransliterator.Transliterate(rtbInputSpeech.Text);
 
-            var ListOfImageLists = new List<List<System.Drawing.Image>>();
-            ListOfImageLists.Add(cuneiformImages);
-            ListOfImageLists.Add(englishImages);
-            ListOfImageLists.Add(sindarinImages);
+            var listOfImageLists = new List<List<System.Drawing.Image>>();
+            listOfImageLists.Add(englishImages);
+            listOfImageLists.Add(sindarinImages);
 
             var y = 500;
 
-            foreach (var list in ListOfImageLists)
+            foreach (var list in listOfImageLists)
             {
 
                 Renderer.OutputToImage(list, this, y);
 
                 y += 100;
 
+            }
+
+            foreach (var text in cuneiformUnicode)
+            {
+                rtbOutputSpeech.Text += text + " ";
             }
         }
     }

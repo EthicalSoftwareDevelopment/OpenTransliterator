@@ -1,6 +1,6 @@
 ﻿namespace SumeroAkkadian.CuneiformGenerator
 {
-    partial class Form1
+    partial class MainPageForm
     {
         /// <summary>
         ///  Required designer variable.
@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             rtbInputSpeech = new RichTextBox();
+            rtbOutputSpeech = new RichTextBox();
             btnTransliterate = new Button();
             btnPhoneticize = new Button();
             SuspendLayout();
@@ -52,6 +53,15 @@
             btnTransliterate.UseVisualStyleBackColor = true;
             btnTransliterate.Click += btnTransliterate_Click;
             // 
+            // rtbOutputSpeech
+            // 
+            rtbOutputSpeech.Location = new Point(92, 58);
+            rtbOutputSpeech.MaxLength = 40;
+            rtbOutputSpeech.Name = "rtbOutputSpeech";
+            rtbOutputSpeech.Size = new Size(236, 175);
+            rtbOutputSpeech.TabIndex = 0;
+            rtbOutputSpeech.Text = "";
+            // 
             // btnPhoneticize
             // 
             btnPhoneticize.Location = new Point(254, 300);
@@ -70,7 +80,7 @@
             Controls.Add(btnPhoneticize);
             Controls.Add(btnTransliterate);
             Controls.Add(rtbInputSpeech);
-            Name = "Form1";
+            Name = "MainPageForm";
             Text = "Form1";
             ResumeLayout(false);
         }
@@ -78,6 +88,7 @@
         #endregion
 
         private RichTextBox rtbInputSpeech;
+        private RichTextBox rtbOutputSpeech;
         private Button btnTransliterate;
         private Button btnPhoneticize;
     }

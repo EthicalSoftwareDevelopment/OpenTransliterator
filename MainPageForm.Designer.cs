@@ -33,12 +33,16 @@
             btnPhoneticize = new System.Windows.Forms.Button();
             rtbPrimaryOutputAlphabet = new System.Windows.Forms.RichTextBox();
             btnSindarinTransliterate = new System.Windows.Forms.Button();
-            lblCuneiform = new System.Windows.Forms.Label();
+            lblPrimaryOutputAlphabet = new System.Windows.Forms.Label();
             cmbInputAlphabet = new System.Windows.Forms.ComboBox();
             cmbPrimaryOutputAlphabet = new System.Windows.Forms.ComboBox();
             rtbSecondaryOutputAlphabet = new System.Windows.Forms.RichTextBox();
             lblSecondaryOutputAlphabet = new System.Windows.Forms.Label();
             cmbSecondaryOutputAlphabet = new System.Windows.Forms.ComboBox();
+            rtbTertiaryOutputAlphabet = new System.Windows.Forms.RichTextBox();
+            cmbTertiaryOutputAlphabet = new System.Windows.Forms.ComboBox();
+            lblTertiaryOutputAlphabet = new System.Windows.Forms.Label();
+            lblSourceAlphabet = new System.Windows.Forms.Label();
             SuspendLayout();
             // 
             // rtbInputSpeech
@@ -87,22 +91,23 @@
             btnSindarinTransliterate.TabIndex = 5;
             btnSindarinTransliterate.Text = "Sindarin Transliteration";
             btnSindarinTransliterate.UseVisualStyleBackColor = true;
+            btnSindarinTransliterate.Visible = false;
             btnSindarinTransliterate.Click += btnSindarinTransliterate_Click;
             // 
-            // lblCuneiform
+            // lblPrimaryOutputAlphabet
             // 
-            lblCuneiform.Font = new System.Drawing.Font("Consolas", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)0));
-            lblCuneiform.Location = new System.Drawing.Point(120, 539);
-            lblCuneiform.Name = "lblCuneiform";
-            lblCuneiform.Size = new System.Drawing.Size(211, 26);
-            lblCuneiform.TabIndex = 6;
-            lblCuneiform.Text = "Primary Target Alphabet\r\n";
+            lblPrimaryOutputAlphabet.Font = new System.Drawing.Font("Consolas", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)0));
+            lblPrimaryOutputAlphabet.Location = new System.Drawing.Point(120, 520);
+            lblPrimaryOutputAlphabet.Name = "lblPrimaryOutputAlphabet";
+            lblPrimaryOutputAlphabet.Size = new System.Drawing.Size(211, 26);
+            lblPrimaryOutputAlphabet.TabIndex = 6;
+            lblPrimaryOutputAlphabet.Text = "Primary Target Alphabet\r\n";
             // 
             // cmbInputAlphabet
             // 
             cmbInputAlphabet.FormattingEnabled = true;
             cmbInputAlphabet.Items.AddRange(new object[] { "Source Alphabet", "English", "Babylonian & Akkadian Cuneiform", "Cyrillic", "Greek ", "Ge\'ez", "Kana" });
-            cmbInputAlphabet.Location = new System.Drawing.Point(92, 48);
+            cmbInputAlphabet.Location = new System.Drawing.Point(360, 43);
             cmbInputAlphabet.Name = "cmbInputAlphabet";
             cmbInputAlphabet.Size = new System.Drawing.Size(121, 28);
             cmbInputAlphabet.TabIndex = 7;
@@ -112,7 +117,7 @@
             // 
             cmbPrimaryOutputAlphabet.FormattingEnabled = true;
             cmbPrimaryOutputAlphabet.Items.AddRange(new object[] { "Destination Alphabet", "English", "Babylonian & Akkadian Cuneiform", "Cyrillic", "Greek ", "Ge\'ez", "Kana" });
-            cmbPrimaryOutputAlphabet.Location = new System.Drawing.Point(279, 48);
+            cmbPrimaryOutputAlphabet.Location = new System.Drawing.Point(360, 520);
             cmbPrimaryOutputAlphabet.Name = "cmbPrimaryOutputAlphabet";
             cmbPrimaryOutputAlphabet.Size = new System.Drawing.Size(122, 28);
             cmbPrimaryOutputAlphabet.TabIndex = 8;
@@ -121,16 +126,16 @@
             // rtbSecondaryOutputAlphabet
             // 
             rtbSecondaryOutputAlphabet.Font = new System.Drawing.Font("Segoe UI", 12F);
-            rtbSecondaryOutputAlphabet.Location = new System.Drawing.Point(767, 65);
+            rtbSecondaryOutputAlphabet.Location = new System.Drawing.Point(767, 84);
             rtbSecondaryOutputAlphabet.Name = "rtbSecondaryOutputAlphabet";
-            rtbSecondaryOutputAlphabet.Size = new System.Drawing.Size(440, 224);
+            rtbSecondaryOutputAlphabet.Size = new System.Drawing.Size(465, 224);
             rtbSecondaryOutputAlphabet.TabIndex = 9;
             rtbSecondaryOutputAlphabet.Text = "";
             // 
             // lblSecondaryOutputAlphabet
             // 
             lblSecondaryOutputAlphabet.Font = new System.Drawing.Font("Consolas", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)0));
-            lblSecondaryOutputAlphabet.Location = new System.Drawing.Point(799, 26);
+            lblSecondaryOutputAlphabet.Location = new System.Drawing.Point(799, 43);
             lblSecondaryOutputAlphabet.Name = "lblSecondaryOutputAlphabet";
             lblSecondaryOutputAlphabet.Size = new System.Drawing.Size(211, 26);
             lblSecondaryOutputAlphabet.TabIndex = 10;
@@ -140,23 +145,64 @@
             // 
             cmbSecondaryOutputAlphabet.FormattingEnabled = true;
             cmbSecondaryOutputAlphabet.Items.AddRange(new object[] { "Destination Alphabet", "English", "Babylonian & Akkadian Cuneiform", "Cyrillic", "Greek ", "Ge\'ez", "Kana" });
-            cmbSecondaryOutputAlphabet.Location = new System.Drawing.Point(410, 48);
+            cmbSecondaryOutputAlphabet.Location = new System.Drawing.Point(1061, 43);
             cmbSecondaryOutputAlphabet.Name = "cmbSecondaryOutputAlphabet";
             cmbSecondaryOutputAlphabet.Size = new System.Drawing.Size(122, 28);
             cmbSecondaryOutputAlphabet.TabIndex = 11;
             cmbSecondaryOutputAlphabet.SelectedIndexChanged += cmbSecondaryOutputAlphabet_SelectedIndexChanged;
+            // 
+            // rtbTertiaryOutputAlphabet
+            // 
+            rtbTertiaryOutputAlphabet.Font = new System.Drawing.Font("Segoe UI", 12F);
+            rtbTertiaryOutputAlphabet.Location = new System.Drawing.Point(767, 568);
+            rtbTertiaryOutputAlphabet.Name = "rtbTertiaryOutputAlphabet";
+            rtbTertiaryOutputAlphabet.Size = new System.Drawing.Size(465, 224);
+            rtbTertiaryOutputAlphabet.TabIndex = 12;
+            rtbTertiaryOutputAlphabet.Text = "";
+            // 
+            // cmbTertiaryOutputAlphabet
+            // 
+            cmbTertiaryOutputAlphabet.FormattingEnabled = true;
+            cmbTertiaryOutputAlphabet.Items.AddRange(new object[] { "Destination Alphabet", "English", "Babylonian & Akkadian Cuneiform", "Cyrillic", "Greek ", "Ge\'ez", "Kana" });
+            cmbTertiaryOutputAlphabet.Location = new System.Drawing.Point(1061, 520);
+            cmbTertiaryOutputAlphabet.Name = "cmbTertiaryOutputAlphabet";
+            cmbTertiaryOutputAlphabet.Size = new System.Drawing.Size(122, 28);
+            cmbTertiaryOutputAlphabet.TabIndex = 13;
+            cmbTertiaryOutputAlphabet.SelectedIndexChanged += cmbTertiaryOutputAlphabet_SelectedIndexChanged;
+            // 
+            // lblTertiaryOutputAlphabet
+            // 
+            lblTertiaryOutputAlphabet.Font = new System.Drawing.Font("Consolas", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)0));
+            lblTertiaryOutputAlphabet.Location = new System.Drawing.Point(799, 520);
+            lblTertiaryOutputAlphabet.Name = "lblTertiaryOutputAlphabet";
+            lblTertiaryOutputAlphabet.Size = new System.Drawing.Size(211, 26);
+            lblTertiaryOutputAlphabet.TabIndex = 14;
+            lblTertiaryOutputAlphabet.Text = "Tertiary Target Alphabet\r\n";
+            // 
+            // lblSourceAlphabet
+            // 
+            lblSourceAlphabet.Font = new System.Drawing.Font("Consolas", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)0));
+            lblSourceAlphabet.Location = new System.Drawing.Point(120, 43);
+            lblSourceAlphabet.Name = "lblSourceAlphabet";
+            lblSourceAlphabet.Size = new System.Drawing.Size(211, 26);
+            lblSourceAlphabet.TabIndex = 15;
+            lblSourceAlphabet.Text = "Source Alphabet\r\n";
             // 
             // MainPageForm
             // 
             AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
             AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             ClientSize = new System.Drawing.Size(1496, 926);
+            Controls.Add(lblSourceAlphabet);
+            Controls.Add(lblTertiaryOutputAlphabet);
+            Controls.Add(cmbTertiaryOutputAlphabet);
+            Controls.Add(rtbTertiaryOutputAlphabet);
             Controls.Add(cmbSecondaryOutputAlphabet);
             Controls.Add(lblSecondaryOutputAlphabet);
             Controls.Add(rtbSecondaryOutputAlphabet);
             Controls.Add(cmbPrimaryOutputAlphabet);
             Controls.Add(cmbInputAlphabet);
-            Controls.Add(lblCuneiform);
+            Controls.Add(lblPrimaryOutputAlphabet);
             Controls.Add(btnSindarinTransliterate);
             Controls.Add(rtbPrimaryOutputAlphabet);
             Controls.Add(btnPhoneticize);
@@ -165,6 +211,11 @@
             Text = "Form1";
             ResumeLayout(false);
         }
+
+        private System.Windows.Forms.RichTextBox rtbTertiaryOutputAlphabet;
+        private System.Windows.Forms.ComboBox cmbTertiaryOutputAlphabet;
+        private System.Windows.Forms.Label lblTertiaryOutputAlphabet;
+        private System.Windows.Forms.Label lblSourceAlphabet;
 
         private System.Windows.Forms.ComboBox cmbInputAlphabet;
 
@@ -184,6 +235,6 @@
         private System.Windows.Forms.RichTextBox rtbInputSpeech;
         private System.Windows.Forms.Button btnTransliterate;
         private System.Windows.Forms.Button btnPhoneticize;
-        private System.Windows.Forms.Label lblCuneiform;
+        private System.Windows.Forms.Label lblPrimaryOutputAlphabet;
     }
 }

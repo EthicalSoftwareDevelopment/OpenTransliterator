@@ -1,4 +1,4 @@
-﻿namespace SumeroAkkadian.CuneiformGenerator.Cyrillic;
+﻿namespace SumeroAkkadian.CuneiformGenerator.Domain.Languages.Cyrillic;
 
 // Singleton for 2-letter keys
 public class CyrillicDictionary
@@ -12,45 +12,14 @@ public class CyrillicDictionary
         UnicodeMap = new Dictionary<string, string>
         {
             
-            { "a ", "\U00012000" },
-            { "b ", "\U00012038" },
-            { "c ", "\U000121A7" },
-            { "d ", "\U000120B8" },
-            { "e ", "\U000120F0" },
-            { "f ", "\U00012001" }, // CUNEIFORM SIGN AB (closest for 'f')
-            { "g ", "\U000120F0" }, // CUNEIFORM SIGN E (approximate for 'g')
-            { "h ", "\U0001200C" }, // CUNEIFORM SIGN AR (closest for 'h')
-            { "i ", "\U0001201A" },
-            { "j ", "?" }, // unknown
-            { "k ", "\U000121A7" },
-            { "l ", "\U00012000" }, // CUNEIFORM SIGN AL (approximate for 'l')
-            { "m ", "\U00012007" },
-            { "n ", "\U0001200A" },
-            { "o ", "\U00012038" }, // CUNEIFORM SIGN BA (for 'o')
-            { "p ", "\U0001203C" },
-            { "q ", "\U000121A7" }, // CUNEIFORM SIGN KA (for 'q')
-            { "r ", "\U0001200C" },
-            { "s ", "\U0001200E" },
-            { "t ", "\U0001200F" },
-            { "u ", "\U0001201D" },
-            { "v ", "\U00012001" }, // CUNEIFORM SIGN AB (closest for 'v')
-            { "w ", "\U0001236D" }, // CUNEIFORM SIGN YA (approximate for 'w')
-            { "x ", "\U000121A7" }, // CUNEIFORM SIGN KA (for 'x')
-            { "y ", "\U0001236D" }, // CUNEIFORM SIGN YA (approximate for 'y')
-            { "z ", "\U00012001" }  // CUNEIFORM SIGN AB (closest for 'z')
+            {"a", "\u0430"}, {"b", "\u0431"}, {"v", "\u0432"}, {"g", "\u0433"}, {"d", "\u0434"},
+            {"e", "\u0435"}, {"yo", "\u0451"}, {"zh", "\u0436"}, {"z", "\u0437"}, {"i", "\u0438"},
+            {"j", "\u0439"}, {"k", "\u043A"}, {"l", "\u043B"}, {"m", "\u043C"}, {"n", "\u043D"},
+            {"o", "\u043E"}, {"p", "\u043F"}, {"r", "\u0440"}, {"s", "\u0441"}, {"t", "\u0442"},
+            {"u", "\u0443"}, {"f", "\u0444"}, {"h", "\u0445"}, {"c", "\u0446"}, {"ch", "\u0447"},
+            {"sh", "\u0448"}, {"shch", "\u0449"}, {"y", "\u044B"}, {"'", "\u044C"}, 
+            {"e'", "\u044D"}, {"yu", "\u044E"}, {"ya", "\u044F"}
         };
-    }
-
-    public bool TryGetValue(string syllable, out string unicodeChar)
-    {
-        if (UnicodeMap.TryGetValue(syllable, out var result))
-        {
-            unicodeChar = result;
-            return true;
-        }
-
-        unicodeChar = "?";
-        return false;
     }
 }
 

@@ -30,6 +30,9 @@ namespace SumeroAkkadian.CuneiformGenerator
             services.AddSingleton<CuneiformTransliterationStrategy>();
             services.AddSingleton<GreekTransliterationStrategy>();
             services.AddSingleton<CyrillicTransliterationStrategy>();
+            services.AddSingleton<GeezTransliterationStrategy>();
+            services.AddSingleton<KanaTransliterationStrategy>();
+            services.AddSingleton<PhoenicianTransliterationStrategy>();
             
             // Register more strategies here as needed, e.g.:
             // services.AddSingleton<GreekTransliterationStrategy>();

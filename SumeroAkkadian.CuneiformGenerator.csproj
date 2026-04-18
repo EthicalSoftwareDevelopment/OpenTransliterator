@@ -122,9 +122,4 @@
     </None>
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="BlackspeechSindarin\" />
-    <Folder Include="Domain\Languages\" />
-  </ItemGroup>
-
 </Project>

@@ -17,12 +17,14 @@ namespace SumeroAkkadian.CuneiformGenerator
         private UnicodeAlphabets InputLanguage { get; set; }
         private UnicodeAlphabets PrimaryOutputLanguage { get; set; }
         private UnicodeAlphabets SecondaryOutputLanguage { get; set; }
+        private UnicodeAlphabets TertiaryOutputLanguage { get; set; }
 
 
         #endregion
         
         private readonly ITransliterationStrategyFactory strategyFactory;
-        private UnicodeAlphabets defaultAlphabet = UnicodeAlphabets.DefaultSelected;
+        private UnicodeAlphabets defaultPrimaryOutputAlphabet = UnicodeAlphabets.DefaultSelected;
+        private UnicodeAlphabets defaultSecondaryOutputAlphabet = UnicodeAlphabets.DefaultSelected;
         public MainPageForm(ITransliterationStrategyFactory strategyFactory)
         {
             this.strategyFactory = strategyFactory;
@@ -43,6 +45,10 @@ namespace SumeroAkkadian.CuneiformGenerator
             cmbSecondaryOutputAlphabet.DataSource = EnumHelper.GetEnumDescriptions<UnicodeAlphabets>();
             cmbSecondaryOutputAlphabet.DisplayMember = "Description";
             cmbSecondaryOutputAlphabet.ValueMember = "Value";
+            
+            cmbTertiaryOutputAlphabet.DataSource = EnumHelper.GetEnumDescriptions<UnicodeAlphabets>();
+            cmbTertiaryOutputAlphabet.DisplayMember = "Description";
+            cmbTertiaryOutputAlphabet.ValueMember = "Value";
         }
 
         private void btnPhoneticize_Click(object sender, EventArgs e)
@@ -60,6 +66,11 @@ namespace SumeroAkkadian.CuneiformGenerator
             {
                 ProcessSecondaryTransliteration();
             }
+            
+            if(cmbTertiaryOutputAlphabet.SelectedValue != null && cmbTertiaryOutputAlphabet.SelectedValue.ToString() != UnicodeAlphabets.DefaultSelected.ToString())
+            {
+                ProcessTertiaryTransliteration();
+            }
         }
 
         private void ProcessPrimaryTransliteration()
@@ -70,8 +81,7 @@ namespace SumeroAkkadian.CuneiformGenerator
             var strategy = strategyFactory.GetStrategy(PrimaryOutputLanguage);
             if (strategy == null)
             {
-                MessageBox.Show("No transliteration strategy found for the selected alphabet.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
+                strategy = strategyFactory.GetStrategy(defaultPrimaryOutputAlphabet);
             }
             var result = strategy.Transliterate(rtbInputSpeech.Text);
 
@@ -89,14 +99,31 @@ namespace SumeroAkkadian.CuneiformGenerator
             var strategy = strategyFactory.GetStrategy(SecondaryOutputLanguage);
             if (strategy == null)
             {
-                MessageBox.Show("No transliteration strategy found for the selected alphabet.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
+                strategy = strategyFactory.GetStrategy(defaultSecondaryOutputAlphabet);
             }
             var result = strategy.Transliterate(rtbInputSpeech.Text);
 
             foreach (var text in result)
             {
                 rtbSecondaryOutputAlphabet.Text += text + " ";
+            }
+        }
+        
+        private void ProcessTertiaryTransliteration()
+        {
+            rtbTertiaryOutputAlphabet.Text = string.Empty;
+            this.Refresh();
+
+            var strategy = strategyFactory.GetStrategy(TertiaryOutputLanguage);
+            if (strategy == null)
+            { 
+                return;
+            }
+            var result = strategy.Transliterate(rtbInputSpeech.Text);
+
+            foreach (var text in result)
+            {
+                rtbTertiaryOutputAlphabet.Text += text + " ";
             }
         }
 
@@ -144,6 +171,11 @@ namespace SumeroAkkadian.CuneiformGenerator
         private void cmbSecondaryOutputAlphabet_SelectedIndexChanged(object sender, EventArgs e)
         {
             SecondaryOutputLanguage = MatchWithEnum(cmbSecondaryOutputAlphabet);
+        }
+
+        private void cmbTertiaryOutputAlphabet_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            TertiaryOutputLanguage = MatchWithEnum(cmbTertiaryOutputAlphabet);
         }
     }
 }

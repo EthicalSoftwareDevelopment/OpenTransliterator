@@ -24,6 +24,10 @@ namespace SumeroAkkadian.CuneiformGenerator.Domain.Transliterators.Factory
                 { UnicodeAlphabets.BabylonianAkkadianCuneiform, typeof(CuneiformTransliterationStrategy) },
                 { UnicodeAlphabets.Cyrillic, typeof(CyrillicTransliterationStrategy) },
                 { UnicodeAlphabets.Greek, typeof(GreekTransliterationStrategy) },
+                { UnicodeAlphabets.Geez , typeof(GeezTransliterationStrategy) },
+                { UnicodeAlphabets.Kana, typeof(KanaTransliterationStrategy) },
+                { UnicodeAlphabets.Phoenician, typeof(PhoenicianTransliterationStrategy) },
+
             };
         }
 

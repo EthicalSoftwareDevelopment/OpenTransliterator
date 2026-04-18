@@ -17,5 +17,7 @@ public enum UnicodeAlphabets
     [Description("Geez")]
     Geez,
     [Description("Kana")]
-    Kana
+    Kana,
+    [Description("Phoenician")]
+    Phoenician
 }

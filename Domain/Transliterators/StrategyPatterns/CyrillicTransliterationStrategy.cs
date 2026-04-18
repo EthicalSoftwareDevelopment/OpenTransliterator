@@ -4,6 +4,6 @@ public class CyrillicTransliterationStrategy : ITransliterationStrategy
 {
     public IEnumerable<string> Transliterate(string input)
     {
-        return CuneiformTransliterator.TransliterateToUnicode(input);
+        return CyrillicTransliterator.TransliterateToUnicode(input);
     }
 }

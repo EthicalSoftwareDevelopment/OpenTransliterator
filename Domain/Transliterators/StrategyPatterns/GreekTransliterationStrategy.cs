@@ -4,7 +4,7 @@
     {
         public IEnumerable<string> Transliterate(string input)
         {
-            return CuneiformTransliterator.TransliterateToUnicode(input);
+            return GreekTransliterator.TransliterateToUnicode(input);
         }
     }
 }

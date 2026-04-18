@@ -1,4 +1,4 @@
-﻿namespace SumeroAkkadian.CuneiformGenerator.Domain.Languages.Phoenician;
+﻿namespace ArchaicLinguistics.TheTransliterator.Domain.Languages.Phoenician;
 
 public class Phoenician1LetterDictionary
 {

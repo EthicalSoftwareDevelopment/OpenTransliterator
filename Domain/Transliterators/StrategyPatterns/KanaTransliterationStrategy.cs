@@ -1,4 +1,4 @@
-﻿namespace SumeroAkkadian.CuneiformGenerator.Domain.Transliterators.StrategyPatterns
+﻿namespace ArchaicLinguistics.TheTransliterator.Domain.Transliterators.StrategyPatterns
 {
     public class KanaTransliterationStrategy : ITransliterationStrategy
     {

@@ -1,7 +1,7 @@
-﻿using SumeroAkkadian.CuneiformGenerator.Domain.Languages.Greek;
-using SumeroAkkadian.CuneiformGenerator.Domain.Utilities;
+﻿using ArchaicLinguistics.TheTransliterator.Domain.Languages.Greek;
+using ArchaicLinguistics.TheTransliterator.Domain.Utilities;
 
-namespace SumeroAkkadian.CuneiformGenerator.Domain.Transliterators
+namespace ArchaicLinguistics.TheTransliterator.Domain.Transliterators
 {
     internal class GreekTransliterator
     {

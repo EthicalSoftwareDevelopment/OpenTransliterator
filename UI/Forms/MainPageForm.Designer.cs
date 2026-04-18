@@ -1,4 +1,4 @@
-﻿namespace SumeroAkkadian.CuneiformGenerator
+﻿namespace ArchaicLinguistics.TheTransliterator.UI.Forms
 {
     partial class MainPageForm
     {
@@ -60,7 +60,7 @@
             btnTransliterate.Name = "btnTransliterate";
             btnTransliterate.Size = new System.Drawing.Size(111, 60);
             btnTransliterate.TabIndex = 2;
-            btnTransliterate.Text = "Cuneiform Transliteration";
+            btnTransliterate.Text = "Transliterate";
             btnTransliterate.UseVisualStyleBackColor = true;
             btnTransliterate.Click += btnTransliterate_Click;
             // 
@@ -208,7 +208,7 @@
             Controls.Add(btnPhoneticize);
             Controls.Add(btnTransliterate);
             Controls.Add(rtbInputSpeech);
-            Text = "Form1";
+            Text = "The Transliterator";
             ResumeLayout(false);
         }
 

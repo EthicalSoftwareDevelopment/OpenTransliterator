@@ -5,7 +5,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
-namespace SumeroAkkadian.CuneiformGenerator.Domain.Utilities
+namespace ArchaicLinguistics.TheTransliterator.Domain.Utilities
 {
     public class SyllableBreaker
     {

@@ -1,4 +1,4 @@
-﻿namespace SumeroAkkadian.CuneiformGenerator.Domain.Utilities;
+﻿namespace ArchaicLinguistics.TheTransliterator.Domain.Utilities;
 
 public class SyllableHelper
 {

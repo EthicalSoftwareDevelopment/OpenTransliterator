@@ -1,4 +1,4 @@
-﻿namespace SumeroAkkadian.CuneiformGenerator.Domain.Languages.Kana;
+﻿namespace ArchaicLinguistics.TheTransliterator.Domain.Languages.Kana;
 
 public static class Kana2LetterDictionary
 {

@@ -1,4 +1,4 @@
-﻿namespace SumeroAkkadian.CuneiformGenerator.Cuneiform;
+﻿namespace ArchaicLinguistics.TheTransliterator.Cuneiform;
 
 // Singleton for 2-letter keys
 public class Cuneiform2LetterDictionary

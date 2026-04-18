@@ -1,6 +1,6 @@
 ﻿using System.Drawing.Text;
 
-namespace SumeroAkkadian.CuneiformGenerator.Domain.Interpreters
+namespace ArchaicLinguistics.TheTransliterator.Domain.Interpreters
 {
     internal class LatinPseudoLexicalIdeogramInterpreter
     {

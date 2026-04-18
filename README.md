@@ -1,2 +1,4 @@
-# MesopotamianDarkTongue
-Transliterator and Synthesizer for Dark tongue into Akkadian/Persian Cuneiform
+# Archaic Linguistics Transliteration tool
+Transliterator and Synthesizer for Babylonian Akkadian Cuneiform, Phoenician, Greek, Ge'ez and Linear B scripts.
+
+![Demo](References/Demo.jpg)

@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel;
 using System.Reflection;
 
-namespace SumeroAkkadian.CuneiformGenerator.Domain.Utilities;
+namespace ArchaicLinguistics.TheTransliterator.Domain.Utilities;
 
 public static class EnumHelper
 {

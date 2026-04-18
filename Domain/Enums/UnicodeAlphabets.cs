@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel;
 
-namespace SumeroAkkadian.CuneiformGenerator.Domain.Enums;
+namespace ArchaicLinguistics.TheTransliterator.Domain.Enums;
 
 public enum UnicodeAlphabets
 {
@@ -19,5 +19,7 @@ public enum UnicodeAlphabets
     [Description("Kana")]
     Kana,
     [Description("Phoenician")]
-    Phoenician
+    Phoenician,
+    [Description("LinearB")]
+    LinearB
 }

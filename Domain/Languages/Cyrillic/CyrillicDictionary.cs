@@ -1,4 +1,4 @@
-﻿namespace SumeroAkkadian.CuneiformGenerator.Domain.Languages.Cyrillic;
+﻿namespace ArchaicLinguistics.TheTransliterator.Domain.Languages.Cyrillic;
 
 // Singleton for 2-letter keys
 public class CyrillicDictionary

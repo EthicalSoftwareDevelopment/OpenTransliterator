@@ -1,6 +1,6 @@
-﻿using SumeroAkkadian.CuneiformGenerator.Cuneiform;
+﻿using ArchaicLinguistics.TheTransliterator.Cuneiform;
 
-namespace SumeroAkkadian.CuneiformGenerator.Domain.Transliterators
+namespace ArchaicLinguistics.TheTransliterator.Domain.Transliterators
 {
     internal class CuneiformTransliterator
     {

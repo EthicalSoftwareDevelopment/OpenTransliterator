@@ -1,6 +1,6 @@
-﻿using SumeroAkkadian.CuneiformGenerator.Domain.Languages.Kana;
+﻿using ArchaicLinguistics.TheTransliterator.Domain.Languages.Kana;
 
-namespace SumeroAkkadian.CuneiformGenerator.Domain.Transliterators
+namespace ArchaicLinguistics.TheTransliterator.Domain.Transliterators
 {
     internal class KanaTransliterator
     {

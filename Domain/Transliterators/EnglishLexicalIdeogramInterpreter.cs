@@ -1,8 +1,8 @@
-﻿using SumeroAkkadian.CuneiformGenerator.Domain.Interpreters;
-using SumeroAkkadian.CuneiformGenerator.Domain.Utilities;
+﻿using ArchaicLinguistics.TheTransliterator.Domain.Interpreters;
+using ArchaicLinguistics.TheTransliterator.Domain.Utilities;
 using System.Drawing.Text;
 
-namespace SumeroAkkadian.CuneiformGenerator.Domain.Transliterators
+namespace ArchaicLinguistics.TheTransliterator.Domain.Transliterators
 {
     internal class LatinTransliterator
     {

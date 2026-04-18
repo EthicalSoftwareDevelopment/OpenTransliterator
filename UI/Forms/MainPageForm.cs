@@ -1,14 +1,11 @@
-using SumeroAkkadian.CuneiformGenerator.Domain.Interpreters;
-using SumeroAkkadian.CuneiformGenerator.Domain.Renderer;
-using SumeroAkkadian.CuneiformGenerator.Domain.Synthesizers;
-using SumeroAkkadian.CuneiformGenerator.Domain.Transliterators;
-using SumeroAkkadian.CuneiformGenerator.Domain.Enums;
-using System.ComponentModel;
-using System.Reflection;
-using SumeroAkkadian.CuneiformGenerator.Domain.Transliterators.Factory;
-using SumeroAkkadian.CuneiformGenerator.Domain.Utilities;
+using ArchaicLinguistics.TheTransliterator.Audio.Synthesizers;
+using ArchaicLinguistics.TheTransliterator.Domain.Enums;
+using ArchaicLinguistics.TheTransliterator.Domain.Transliterators;
+using ArchaicLinguistics.TheTransliterator.Domain.Transliterators.Factory;
+using ArchaicLinguistics.TheTransliterator.Domain.Utilities;
+using Microsoft.Extensions.Configuration;
 
-namespace SumeroAkkadian.CuneiformGenerator
+namespace ArchaicLinguistics.TheTransliterator.UI.Forms
 {
     public partial class MainPageForm : Form
     {
@@ -25,11 +22,42 @@ namespace SumeroAkkadian.CuneiformGenerator
         private readonly ITransliterationStrategyFactory strategyFactory;
         private UnicodeAlphabets defaultPrimaryOutputAlphabet = UnicodeAlphabets.DefaultSelected;
         private UnicodeAlphabets defaultSecondaryOutputAlphabet = UnicodeAlphabets.DefaultSelected;
-        public MainPageForm(ITransliterationStrategyFactory strategyFactory)
+        public MainPageForm(ITransliterationStrategyFactory strategyFactory, Microsoft.Extensions.Configuration.IConfiguration config)
         {
             this.strategyFactory = strategyFactory;
             InitializeComponent();
             PopulateDropdowns();
+            UpdateControls(config);
+            PopulateAndTransliterateSample();
+        }
+
+        public MainPageForm() : this(null, null) { }
+
+        private void PopulateAndTransliterateSample()
+        {
+            rtbInputSpeech.Text = "I cannot teach anybody anything, I can only make them think.";
+            btnTransliterate_Click(btnTransliterate, EventArgs.Empty);
+        }
+
+        private void UpdateControls(IConfiguration config)
+        {
+            var defaultSource = config["DefaultSourceAlphabet"] ?? "English";
+            var defaultPrimary = config["DefaultPrimaryTargetAlphabet"] ?? "BabylonianAkkadianCuneiform";
+            var defaultSecondary = config["DefaultSecondaryTargetAlphabet"] ?? "English";
+            var defaultTertiary = config["DefaultTertiaryTargetAlphabet"] ?? "English";
+
+            SetComboBoxToEnumValue(cmbInputAlphabet, defaultSource);
+            SetComboBoxToEnumValue(cmbPrimaryOutputAlphabet, defaultPrimary);
+            SetComboBoxToEnumValue(cmbSecondaryOutputAlphabet, defaultSecondary);
+            SetComboBoxToEnumValue(cmbTertiaryOutputAlphabet, defaultTertiary);
+        }
+
+        private void SetComboBoxToEnumValue(ComboBox comboBox, string value)
+        {
+            if (Enum.TryParse(typeof(UnicodeAlphabets), value, out var enumValue))
+            {
+                comboBox.SelectedValue = enumValue;
+            }
         }
 
         private void PopulateDropdowns()
@@ -140,7 +168,7 @@ namespace SumeroAkkadian.CuneiformGenerator
             foreach (var list in listOfImageLists)
             {
 
-                Renderer.OutputToImage(list, this, y);
+                Renderer.Renderer.OutputToImage(list, this, y);
 
                 y += 100;
 

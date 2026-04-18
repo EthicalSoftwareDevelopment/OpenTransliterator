@@ -1,4 +1,4 @@
-﻿namespace SumeroAkkadian.CuneiformGenerator.Cuneiform
+﻿namespace ArchaicLinguistics.TheTransliterator.Cuneiform
 {
     // Accessor/facade class
     public class CuneiformDictionary

@@ -1,6 +1,6 @@
-﻿using SumeroAkkadian.CuneiformGenerator.Domain.Languages.Geez;
+﻿using ArchaicLinguistics.TheTransliterator.Domain.Languages.Geez;
 
-namespace SumeroAkkadian.CuneiformGenerator.Domain.Transliterators
+namespace ArchaicLinguistics.TheTransliterator.Domain.Transliterators
 {
     internal class GeezTransliterator
     {

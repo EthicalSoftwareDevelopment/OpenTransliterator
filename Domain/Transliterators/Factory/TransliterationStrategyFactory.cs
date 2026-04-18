@@ -1,7 +1,7 @@
-﻿using SumeroAkkadian.CuneiformGenerator.Domain.Enums;
-using SumeroAkkadian.CuneiformGenerator.Domain.Transliterators.StrategyPatterns;
+﻿using ArchaicLinguistics.TheTransliterator.Domain.Enums;
+using ArchaicLinguistics.TheTransliterator.Domain.Transliterators.StrategyPatterns;
 
-namespace SumeroAkkadian.CuneiformGenerator.Domain.Transliterators.Factory
+namespace ArchaicLinguistics.TheTransliterator.Domain.Transliterators.Factory
 {
 
     public interface ITransliterationStrategyFactory

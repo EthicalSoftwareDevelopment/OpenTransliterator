@@ -1,4 +1,4 @@
-﻿namespace SumeroAkkadian.CuneiformGenerator.Domain.Languages.Geez;
+﻿namespace ArchaicLinguistics.TheTransliterator.Domain.Languages.Geez;
 
 public class Geez2LetterDictionary
 {

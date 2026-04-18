@@ -1,4 +1,4 @@
-﻿namespace SumeroAkkadian.CuneiformGenerator.Domain.Interpreters
+﻿namespace ArchaicLinguistics.TheTransliterator.Domain.Interpreters
 {
     internal class SindarinPseudoLexicalIdeogramInterpreter
     {

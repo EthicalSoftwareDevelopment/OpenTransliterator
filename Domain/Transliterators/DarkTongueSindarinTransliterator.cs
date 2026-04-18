@@ -3,10 +3,10 @@ using System.Media;
 using System.Speech.Synthesis;
 using NAudio.CoreAudioApi;
 using static System.Net.Mime.MediaTypeNames;
-using SumeroAkkadian.CuneiformGenerator.Domain.Utilities;
-using SumeroAkkadian.CuneiformGenerator.Domain.Interpreters;
+using ArchaicLinguistics.TheTransliterator.Domain.Utilities;
+using ArchaicLinguistics.TheTransliterator.Domain.Interpreters;
 
-namespace SumeroAkkadian.CuneiformGenerator.Domain.Transliterators
+namespace ArchaicLinguistics.TheTransliterator.Domain.Transliterators
 {
     internal class DarkTongueSindarinTransliterator
     {

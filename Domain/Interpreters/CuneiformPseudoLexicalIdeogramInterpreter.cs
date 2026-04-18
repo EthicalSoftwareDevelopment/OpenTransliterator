@@ -1,6 +1,6 @@
 ﻿using Microsoft.VisualBasic;
 
-namespace SumeroAkkadian.CuneiformGenerator.Domain.Interpreters
+namespace ArchaicLinguistics.TheTransliterator.Domain.Interpreters
 {
     internal class CuneiformPseudoLexicalIdeogramInterpreter
     {

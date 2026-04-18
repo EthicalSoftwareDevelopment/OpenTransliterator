@@ -1,4 +1,4 @@
-﻿namespace SumeroAkkadian.CuneiformGenerator.Domain.Renderer
+﻿namespace ArchaicLinguistics.TheTransliterator.UI.Renderer
 {
     internal static class Renderer
     {

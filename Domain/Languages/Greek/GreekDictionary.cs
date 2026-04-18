@@ -1,4 +1,4 @@
-﻿namespace SumeroAkkadian.CuneiformGenerator.Domain.Languages.Greek;
+﻿namespace ArchaicLinguistics.TheTransliterator.Domain.Languages.Greek;
 
 public class GreekDictionary
 {

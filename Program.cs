@@ -1,12 +1,12 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using SumeroAkkadian.CuneiformGenerator.Domain.Transliterators;
-using SumeroAkkadian.CuneiformGenerator.Domain.Enums;
-using SumeroAkkadian.CuneiformGenerator.Domain.Transliterators.Factory;
-using SumeroAkkadian.CuneiformGenerator.Domain.Transliterators.StrategyPatterns;
-using ITransliterationStrategy = SumeroAkkadian.CuneiformGenerator.Domain.Transliterators.StrategyPatterns.ITransliterationStrategy;
+using ArchaicLinguistics.TheTransliterator.Domain.Transliterators;
+using ArchaicLinguistics.TheTransliterator.Domain.Transliterators.Factory;
+using ArchaicLinguistics.TheTransliterator.Domain.Transliterators.StrategyPatterns;
+using ArchaicLinguistics.TheTransliterator.UI.Forms;
+using ITransliterationStrategy = ArchaicLinguistics.TheTransliterator.Domain.Transliterators.StrategyPatterns.ITransliterationStrategy;
 
-namespace SumeroAkkadian.CuneiformGenerator
+namespace ArchaicLinguistics.TheTransliterator
 {
     internal static class Program
     {
@@ -33,13 +33,14 @@ namespace SumeroAkkadian.CuneiformGenerator
             services.AddSingleton<GeezTransliterationStrategy>();
             services.AddSingleton<KanaTransliterationStrategy>();
             services.AddSingleton<PhoenicianTransliterationStrategy>();
-            
-            // Register more strategies here as needed, e.g.:
-            // services.AddSingleton<GreekTransliterationStrategy>();
+            services.AddSingleton<LinearBTransliterationStrategy>();
+            // Register more strategies here as needed
             string defaultStrategyKey = config["DefaultTransliterationStrategy"] ?? "Cuneiform";
             services.AddSingleton<ITransliterationStrategyFactory>(sp => new TransliterationStrategyFactory(sp, defaultStrategyKey));
             services.AddSingleton(config);
-            services.AddTransient<MainPageForm>();
+            services.AddTransient<MainPageForm>(sp => new MainPageForm(
+                sp.GetRequiredService<ITransliterationStrategyFactory>(),
+                config));
             var provider = services.BuildServiceProvider();
 
             // To customize application configuration such as set high DPI settings or default font,

@@ -1,4 +1,4 @@
-﻿using ArchaicLinguistics.TheTransliterator.Cuneiform;
+﻿using ArchaicLinguistics.TheTransliterator.Domain.Languages.Cuneiform;
 
 namespace ArchaicLinguistics.TheTransliterator.Domain.Transliterators
 {
@@ -21,7 +21,7 @@ namespace ArchaicLinguistics.TheTransliterator.Domain.Transliterators
                 if (i + 3 <= text.Length)
                 {
                     var three = text.Substring(i, 3);
-                    if (CuneiformDictionary.InstanceAccessor.ThreeLetter.UnicodeMap.ContainsKey(three))
+                    if (Cuneiform3LetterDictionary.UnicodeMap.ContainsKey(three))
                     {
                         result.Add(three);
                         i += 3;
@@ -33,7 +33,7 @@ namespace ArchaicLinguistics.TheTransliterator.Domain.Transliterators
                 if (i + 2 <= text.Length)
                 {
                     var two = text.Substring(i, 2);
-                    if (CuneiformDictionary.InstanceAccessor.TwoLetter.UnicodeMap.ContainsKey(two))
+                    if (Cuneiform2LetterDictionary.UnicodeMap.ContainsKey(two))
                     {
                         result.Add(two);
                         i += 2;

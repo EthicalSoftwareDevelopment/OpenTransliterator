@@ -1,4 +1,4 @@
-﻿namespace ArchaicLinguistics.TheTransliterator.Cuneiform
+﻿namespace ArchaicLinguistics.TheTransliterator.Domain.Languages.Cuneiform
 {
     // Accessor/facade class
     public class CuneiformDictionary

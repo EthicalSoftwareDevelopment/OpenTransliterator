@@ -16,5 +16,6 @@ public static class Kana3LetterDictionary
         {"bya", "びゃ"}, {"byu", "びゅ"}, {"byo", "びょ"},
         {"pya", "ぴゃ"}, {"pyu", "ぴゅ"}, {"pyo", "ぴょ"}
     };
-}
 
+    public static readonly Dictionary<string, string> ReverseUnicodeMap = UnicodeMap.ToDictionary(kvp => kvp.Value, kvp => kvp.Key);
+}

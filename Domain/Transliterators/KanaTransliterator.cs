@@ -2,7 +2,7 @@
 
 namespace ArchaicLinguistics.TheTransliterator.Domain.Transliterators
 {
-    internal class KanaTransliterator
+    public class KanaTransliterator
     {
         public static List<string> Transliterate(string text)
         {
@@ -89,6 +89,49 @@ namespace ArchaicLinguistics.TheTransliterator.Domain.Transliterators
             }
 
             return unicodeList;
+        }
+
+        public static List<string> ConvertFromUnicodeToLatinEnglish(string text)
+        {
+            var result = new List<string>();
+            var i = 0;
+            while (i < text.Length)
+            {
+                // Try 3-letter match
+                if (i + 3 <= text.Length)
+                {
+                    var three = text.Substring(i, 3);
+                    if (Kana3LetterDictionary.ReverseUnicodeMap.TryGetValue(three, out string latin3))
+                    {
+                        result.Add(latin3);
+                        i += 3;
+                        continue;
+                    }
+                }
+                // Try 2-letter match
+                if (i + 2 <= text.Length)
+                {
+                    var two = text.Substring(i, 2);
+                    if (Kana2LetterDictionary.ReverseUnicodeMap.TryGetValue(two, out string latin2))
+                    {
+                        result.Add(latin2);
+                        i += 2;
+                        continue;
+                    }
+                }
+                // Try 1-letter match
+                var one = text.Substring(i, 1);
+                if (Kana1LetterDictionary.ReverseUnicodeMap.TryGetValue(one, out string latin1))
+                {
+                    result.Add(latin1);
+                }
+                else
+                {
+                    result.Add(one);
+                }
+                i += 1;
+            }
+            return result;
         }
     }
 }

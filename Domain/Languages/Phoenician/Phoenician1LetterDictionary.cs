@@ -4,36 +4,37 @@ public class Phoenician1LetterDictionary
 {
     private static readonly Phoenician1LetterDictionary Instance = new Phoenician1LetterDictionary();
     public static Phoenician1LetterDictionary InstanceAccessor => Instance;
-    public readonly Dictionary<string, string> UnicodeMap;
+    public static readonly Dictionary<string, string> UnicodeMap = new Dictionary<string, string>
+    {
+        {"a", "\U00010900"}, // Aleph
+        {"b", "\U00010901"}, // Beth
+        {"c", "\U00010911"}, // Tsade (ṣ)
+        {"d", "\U00010903"}, // Daleth
+        {"e", "\U0001090F"}, // Ayin (ʿ)
+        {"g", "\U00010902"}, // Gimel
+        {"h", "\U00010904"}, // He
+        {"j", "\U00010909"}, // J as Yodh
+        {"k", "\U0001090A"}, // Kaph
+        {"l", "\U0001090B"}, // Lamedh
+        {"m", "\U0001090C"}, // Mem
+        {"n", "\U0001090D"}, // Nun
+        {"p", "\U00010910"}, // Pe
+        {"q", "\U00010912"}, // Qoph
+        {"r", "\U00010913"}, // Resh
+        {"s", "\U0001090E"}, // Samekh
+        {"sh", "\U00010914"}, // Shin (š)
+        {"t", "\U00010908"}, // Teth
+        {"th", "\U00010915"}, // Taw (t2)
+        {"u", "\U00010905"}, // U as Waw
+        {"w", "\U00010905"}, // Waw
+        {"x", "\U00010907"}, // Heth
+        {"y", "\U00010909"}, // Yodh
+        {"z", "\U00010906"}  // Zayin
+    };
+
+    public static readonly Dictionary<string, string> ReverseUnicodeMap = UnicodeMap.ToDictionary(kvp => kvp.Value, kvp => kvp.Key);
 
     private Phoenician1LetterDictionary()
     {
-        UnicodeMap = new Dictionary<string, string>
-        {
-            {"a", "\U00010900"}, // Aleph
-            {"b", "\U00010901"}, // Beth
-            {"c", "\U00010911"}, // Tsade (ṣ)
-            {"d", "\U00010903"}, // Daleth
-            {"e", "\U0001090F"}, // Ayin (ʿ)
-            {"g", "\U00010902"}, // Gimel
-            {"h", "\U00010904"}, // He
-            {"j", "\U00010909"}, // J as Yodh
-            {"k", "\U0001090A"}, // Kaph
-            {"l", "\U0001090B"}, // Lamedh
-            {"m", "\U0001090C"}, // Mem
-            {"n", "\U0001090D"}, // Nun
-            {"p", "\U00010910"}, // Pe
-            {"q", "\U00010912"}, // Qoph
-            {"r", "\U00010913"}, // Resh
-            {"s", "\U0001090E"}, // Samekh
-            {"sh", "\U00010914"}, // Shin (š)
-            {"t", "\U00010908"}, // Teth
-            {"th", "\U00010915"}, // Taw (t2)
-            {"u", "\U00010905"}, // U as Waw
-            {"w", "\U00010905"}, // Waw
-            {"x", "\U00010907"}, // Heth
-            {"y", "\U00010909"}, // Yodh
-            {"z", "\U00010906"}  // Zayin
-        };
     }
 }

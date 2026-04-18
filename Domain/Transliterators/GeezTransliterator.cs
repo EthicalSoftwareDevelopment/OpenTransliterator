@@ -21,7 +21,7 @@ namespace ArchaicLinguistics.TheTransliterator.Domain.Transliterators
                 if (i + 3 <= text.Length)
                 {
                     var three = text.Substring(i, 3);
-                    if (Geez3LetterDictionary.InstanceAccessor.UnicodeMap.ContainsKey(three))
+                    if (Geez3LetterDictionary.UnicodeMap.ContainsKey(three))
                     {
                         result.Add(three);
                         i += 3;
@@ -33,7 +33,7 @@ namespace ArchaicLinguistics.TheTransliterator.Domain.Transliterators
                 if (i + 2 <= text.Length)
                 {
                     var two = text.Substring(i, 2);
-                    if (Geez2LetterDictionary.InstanceAccessor.UnicodeMap.ContainsKey(two))
+                    if (Geez2LetterDictionary.UnicodeMap.ContainsKey(two))
                     {
                         result.Add(two);
                         i += 2;
@@ -45,7 +45,7 @@ namespace ArchaicLinguistics.TheTransliterator.Domain.Transliterators
                 if (i + 1 <= text.Length)
                 {
                     var one = text.Substring(i, 1);
-                    if (Geez1LetterDictionary.InstanceAccessor.UnicodeMap.ContainsKey(one))
+                    if (Geez1LetterDictionary.UnicodeMap.ContainsKey(one))
                     {
                         result.Add(one);
                         i += 1;
@@ -70,15 +70,15 @@ namespace ArchaicLinguistics.TheTransliterator.Domain.Transliterators
                 string unicodeChar;
                 if (syllable.Length == 3)
                 {
-                    Geez3LetterDictionary.InstanceAccessor.UnicodeMap.TryGetValue(syllable, out unicodeChar);
+                    Geez3LetterDictionary.UnicodeMap.TryGetValue(syllable, out unicodeChar);
                 }
                 else if (syllable.Length == 2)
                 {
-                    Geez2LetterDictionary.InstanceAccessor.UnicodeMap.TryGetValue(syllable, out unicodeChar);
+                    Geez2LetterDictionary.UnicodeMap.TryGetValue(syllable, out unicodeChar);
                 }
                 else if (syllable.Length == 1)
                 {
-                    Geez1LetterDictionary.InstanceAccessor.UnicodeMap.TryGetValue(syllable, out unicodeChar);
+                    Geez1LetterDictionary.UnicodeMap.TryGetValue(syllable, out unicodeChar);
                 }
                 else
                 {

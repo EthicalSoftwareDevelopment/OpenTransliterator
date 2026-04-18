@@ -3,7 +3,7 @@ using ArchaicLinguistics.TheTransliterator.Domain.Utilities;
 
 namespace ArchaicLinguistics.TheTransliterator.Domain.Transliterators
 {
-    internal class LinearBTransliterator
+    public class LinearBTransliterator
     {
         public static List<string> Transliterate(string text)
         {
@@ -22,7 +22,7 @@ namespace ArchaicLinguistics.TheTransliterator.Domain.Transliterators
                 if (i + 2 <= text.Length)
                 {
                     var two = text.Substring(i, 2);
-                    if (LinearB2LetterDictionary.InstanceAccessor.UnicodeMap.ContainsKey(two))
+                    if (LinearB2LetterDictionary.UnicodeMap.ContainsKey(two))
                     {
                         result.Add(two);
                         i += 2;
@@ -34,7 +34,7 @@ namespace ArchaicLinguistics.TheTransliterator.Domain.Transliterators
                 if (i + 1 <= text.Length)
                 {
                     var one = text.Substring(i, 1);
-                    if (LinearB1LetterDictionary.InstanceAccessor.UnicodeMap.ContainsKey(one))
+                    if (LinearB1LetterDictionary.UnicodeMap.ContainsKey(one))
                     {
                         result.Add(one);
                         i += 1;
@@ -59,11 +59,11 @@ namespace ArchaicLinguistics.TheTransliterator.Domain.Transliterators
                 string unicodeChar;
                 if (syllable.Length == 2)
                 {
-                    SyllableHelper.TryGetValue(LinearB2LetterDictionary.InstanceAccessor.UnicodeMap,syllable, out unicodeChar);
+                    SyllableHelper.TryGetValue(LinearB2LetterDictionary.UnicodeMap,syllable, out unicodeChar);
                 }
                 else if (syllable.Length == 1)
                 {
-                    SyllableHelper.TryGetValue(LinearB1LetterDictionary.InstanceAccessor.UnicodeMap,syllable, out unicodeChar);
+                    SyllableHelper.TryGetValue(LinearB1LetterDictionary.UnicodeMap,syllable, out unicodeChar);
                 }
                 else
                 {
@@ -74,6 +74,38 @@ namespace ArchaicLinguistics.TheTransliterator.Domain.Transliterators
             }
 
             return unicodeList;
+        }
+
+        public static List<string> ConvertFromUnicodeToLatinEnglish(string text)
+        {
+            var result = new List<string>();
+            var i = 0;
+            while (i < text.Length)
+            {
+                // Try 2-letter match
+                if (i + 2 <= text.Length)
+                {
+                    var two = text.Substring(i, 2);
+                    if (LinearB2LetterDictionary.ReverseUnicodeMap.TryGetValue(two, out string latin2))
+                    {
+                        result.Add(latin2);
+                        i += 2;
+                        continue;
+                    }
+                }
+                // Try 1-letter match
+                var one = text.Substring(i, 1);
+                if (LinearB1LetterDictionary.ReverseUnicodeMap.TryGetValue(one, out string latin1))
+                {
+                    result.Add(latin1);
+                }
+                else
+                {
+                    result.Add(one);
+                }
+                i += 1;
+            }
+            return result;
         }
     }
 }

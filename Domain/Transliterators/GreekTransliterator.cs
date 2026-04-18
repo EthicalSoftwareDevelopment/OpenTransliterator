@@ -72,7 +72,7 @@ namespace ArchaicLinguistics.TheTransliterator.Domain.Transliterators
             return unicodeList;
         }
 
-        public static List<string> ConvertFromUnicodeToLatinEnglish(string text)
+        public static List<string> TransliterateFromUnicodeToLatinEnglish(string text)
         {
             var result = new List<string>();
             var i = 0;

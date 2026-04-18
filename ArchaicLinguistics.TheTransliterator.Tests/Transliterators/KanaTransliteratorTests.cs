@@ -12,7 +12,7 @@ namespace ArchaicLinguistics.TheTransliterator.Tests.Transliterators
             // Hiragana: あ (a), きゃ (kya), し (shi)
             string unicode = "\u3042\u304d\u3083\u3057";
             var expected = new List<string> { "a", "kya", "shi" };
-            var actual = KanaTransliterator.ConvertFromUnicodeToLatinEnglish(unicode);
+            var actual = KanaTransliterator.TransliterateFromUnicodeToLatinEnglish(unicode);
             Assert.Equal(expected, actual);
         }
     }

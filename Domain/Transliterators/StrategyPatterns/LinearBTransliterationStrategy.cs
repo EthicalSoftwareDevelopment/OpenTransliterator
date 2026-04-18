@@ -2,10 +2,14 @@
 {
     public class LinearBTransliterationStrategy : ITransliterationStrategy
     {
-        public IEnumerable<string> Transliterate(string input)
+        public IEnumerable<string> TransliterateFromLatinEnglishToUnicode(string input)
         {
             return LinearBTransliterator.TransliterateToUnicode(input);
         }
+
+        public IEnumerable<string> TransliterateFromUnicodeToLatinEnglish(string input)
+        {
+            return LinearBTransliterator.TransliterateFromUnicodeToLatinEnglish(input);
+        }
     }
 }
-

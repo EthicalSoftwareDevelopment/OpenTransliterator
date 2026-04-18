@@ -2,6 +2,7 @@
 {
     public interface ITransliterationStrategy
     {
-        IEnumerable<string> Transliterate(string input);
+        IEnumerable<string> TransliterateFromLatinEnglishToUnicode(string input);
+        IEnumerable<string> TransliterateFromUnicodeToLatinEnglish(string input);
     }
 }

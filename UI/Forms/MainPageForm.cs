@@ -111,7 +111,7 @@ namespace ArchaicLinguistics.TheTransliterator.UI.Forms
             {
                 strategy = strategyFactory.GetStrategy(defaultPrimaryOutputAlphabet);
             }
-            var result = strategy.Transliterate(rtbInputSpeech.Text);
+            var result = strategy.TransliterateFromLatinEnglishToUnicode(rtbInputSpeech.Text);
 
             foreach (var text in result)
             {
@@ -129,7 +129,7 @@ namespace ArchaicLinguistics.TheTransliterator.UI.Forms
             {
                 strategy = strategyFactory.GetStrategy(defaultSecondaryOutputAlphabet);
             }
-            var result = strategy.Transliterate(rtbInputSpeech.Text);
+            var result = strategy.TransliterateFromLatinEnglishToUnicode(rtbInputSpeech.Text);
 
             foreach (var text in result)
             {
@@ -147,7 +147,7 @@ namespace ArchaicLinguistics.TheTransliterator.UI.Forms
             { 
                 return;
             }
-            var result = strategy.Transliterate(rtbInputSpeech.Text);
+            var result = strategy.TransliterateFromLatinEnglishToUnicode(rtbInputSpeech.Text);
 
             foreach (var text in result)
             {

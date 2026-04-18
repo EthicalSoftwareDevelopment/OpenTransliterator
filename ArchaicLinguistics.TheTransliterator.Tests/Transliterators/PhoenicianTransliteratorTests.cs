@@ -12,7 +12,7 @@ namespace ArchaicLinguistics.TheTransliterator.Tests.Transliterators
             // Aleph, Beth, Shin (Phoenician)
             string unicode = "\U00010900\U00010901\U00010914";
             var expected = new List<string> { "a", "b", "sh" };
-            var actual = PhoenicianTransliterator.ConvertFromUnicodeToLatinEnglish(unicode);
+            var actual = PhoenicianTransliterator.TransliterateFromUnicodeToLatinEnglish(unicode);
             Assert.Equal(expected, actual);
         }
     }

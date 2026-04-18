@@ -12,7 +12,7 @@ namespace ArchaicLinguistics.TheTransliterator.Tests.Transliterators
             // Greek: α (a), β (b), γ (g)
             string unicode = "\u03b1\u03b2\u03b3";
             var expected = new List<string> { "a", "b", "g" };
-            var actual = GreekTransliterator.ConvertFromUnicodeToLatinEnglish(unicode);
+            var actual = GreekTransliterator.TransliterateFromUnicodeToLatinEnglish(unicode);
             Assert.Equal(expected, actual);
         }
     }

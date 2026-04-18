@@ -90,5 +90,51 @@ namespace ArchaicLinguistics.TheTransliterator.Domain.Transliterators
 
             return unicodeList;
         }
+
+        public static List<string> TransliterateFromUnicodeToEnglishLatin(string text)
+        {
+            var result = new List<string>();
+            var i = 0;
+            while (i < text.Length)
+            {
+                // Try 3-char Unicode (surrogate pairs)
+                if (i + 2 < text.Length && char.IsHighSurrogate(text[i]) && char.IsLowSurrogate(text[i + 1]))
+                {
+                    var unicode = char.ConvertToUtf32(text, i).ToString("X");
+                    var codepoint = char.ConvertToUtf32(text, i);
+                    var unicodeStr = char.ConvertFromUtf32(codepoint);
+                    if (Geez3LetterDictionary.ReverseUnicodeMap.TryGetValue(unicodeStr, out var three))
+                    {
+                        result.Add(three);
+                        i += unicodeStr.Length;
+                        continue;
+                    }
+                    if (Geez2LetterDictionary.ReverseUnicodeMap.TryGetValue(unicodeStr, out var two))
+                    {
+                        result.Add(two);
+                        i += unicodeStr.Length;
+                        continue;
+                    }
+                    if (Geez1LetterDictionary.ReverseUnicodeMap.TryGetValue(unicodeStr, out var one))
+                    {
+                        result.Add(one);
+                        i += unicodeStr.Length;
+                        continue;
+                    }
+                }
+                // Try 1-char Unicode
+                var single = text.Substring(i, 1);
+                if (Geez1LetterDictionary.ReverseUnicodeMap.TryGetValue(single, out var oneLetter))
+                {
+                    result.Add(oneLetter);
+                    i += 1;
+                    continue;
+                }
+                // No match, add as is
+                result.Add(single);
+                i += 1;
+            }
+            return result;
+        }
     }
 }

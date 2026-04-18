@@ -12,7 +12,7 @@ namespace ArchaicLinguistics.TheTransliterator.Tests.Transliterators
             // Linear B Syllable B008 A, B010 MA
             string unicode = "\U00010000\U0001000A";
             var expected = new List<string> { "a", "ma" };
-            var actual = LinearBTransliterator.ConvertFromUnicodeToLatinEnglish(unicode);
+            var actual = LinearBTransliterator.TransliterateFromUnicodeToLatinEnglish(unicode);
             Assert.Equal(expected, actual);
         }
     }

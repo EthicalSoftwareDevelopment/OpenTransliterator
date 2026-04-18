@@ -1,4 +1,5 @@
 ﻿using SumeroAkkadian.CuneiformGenerator.Domain.Languages.Phoenician;
+using SumeroAkkadian.CuneiformGenerator.Domain.Utilities;
 
 namespace SumeroAkkadian.CuneiformGenerator.Domain.Transliterators
 {
@@ -9,7 +10,7 @@ namespace SumeroAkkadian.CuneiformGenerator.Domain.Transliterators
             return PhoenicianTransliterator.TransliterateToUnicode(text);
         }
 
-        // New method: Extracts syllables by matching 3-letter, then 2-letter keys
+        // New method: Extracts syllables by matching 2-letter, then 1-letter keys
         private static List<string> GetPhoenicianSyllables(string text)
         {
             var result = new List<string>();
@@ -17,26 +18,26 @@ namespace SumeroAkkadian.CuneiformGenerator.Domain.Transliterators
             text = text.ToLower();
             while (i < text.Length)
             {
-                // Try 3-letter match
-                if (i + 3 <= text.Length)
+                // Try 2-letter match (if any in future)
+                if (i + 2 <= text.Length)
                 {
-                    var three = text.Substring(i, 3);
-                    if (PhoenicianDictionary.InstanceAccessor.UnicodeMap.ContainsKey(three))
+                    var two = text.Substring(i, 2);
+                    if (Phoenician2LetterDictionary.InstanceAccessor.UnicodeMap.ContainsKey(two))
                     {
-                        result.Add(three);
-                        i += 3;
+                        result.Add(two);
+                        i += 2;
                         continue;
                     }
                 }
 
-                // Try 2-letter match
-                if (i + 2 <= text.Length)
+                // Try 1-letter match
+                if (i + 1 <= text.Length)
                 {
-                    var two = text.Substring(i, 2);
-                    if (PhoenicianDictionary.InstanceAccessor.UnicodeMap.ContainsKey(two))
+                    var one = text.Substring(i, 1);
+                    if (Phoenician2LetterDictionary.InstanceAccessor.UnicodeMap.ContainsKey(one))
                     {
-                        result.Add(two);
-                        i += 2;
+                        result.Add(one);
+                        i += 1;
                         continue;
                     }
                 }
@@ -56,13 +57,13 @@ namespace SumeroAkkadian.CuneiformGenerator.Domain.Transliterators
             foreach (var syllable in syllables)
             {
                 string unicodeChar;
-                if (syllable.Length == 3)
+                if (syllable.Length >= 2)
                 {
-                    PhoenicianDictionary.InstanceAccessor.TryGetValue(syllable, out unicodeChar);
+                    SyllableHelper.TryGetValue(Phoenician2LetterDictionary.InstanceAccessor.UnicodeMap, syllable, out unicodeChar);
                 }
-                else if (syllable.Length == 2)
+                else if (syllable.Length == 1)
                 {
-                    PhoenicianDictionary.InstanceAccessor.TryGetValue(syllable, out unicodeChar);
+                    SyllableHelper.TryGetValue(Phoenician1LetterDictionary.InstanceAccessor.UnicodeMap, syllable, out unicodeChar);
                 }
                 else
                 {

@@ -21,6 +21,7 @@ namespace SumeroAkkadian.CuneiformGenerator.Domain.Utilities
 
             return groups;
         }
+        
 
         public static List<string> BreakIntoSindarinSyllables(string text, List<string> availableSyllables)
         {

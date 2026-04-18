@@ -21,16 +21,24 @@ namespace SumeroAkkadian.CuneiformGenerator
 
         private void btnTransliterate_Click(object sender, EventArgs e)
         {
+            rtbOutputSpeech.Text = string.Empty;
             this.Refresh();
 
             var cuneiformUnicode = CuneiformTransliterator.TransliterateToUnicode(rtbInputSpeech.Text);
-            
-            var englishImages =  LatinTransliterator.Transliterate(rtbInputSpeech.Text);
+ 
 
+            foreach (var text in cuneiformUnicode)
+            {
+                rtbOutputSpeech.Text += text + " ";
+            }
+        }
+
+        private void btnSindarinTransliterate_Click(object sender, EventArgs e)
+        {
             var sindarinImages = DarkTongueSindarinTransliterator.Transliterate(rtbInputSpeech.Text);
 
             var listOfImageLists = new List<List<System.Drawing.Image>>();
-            listOfImageLists.Add(englishImages);
+
             listOfImageLists.Add(sindarinImages);
 
             var y = 500;
@@ -42,11 +50,6 @@ namespace SumeroAkkadian.CuneiformGenerator
 
                 y += 100;
 
-            }
-
-            foreach (var text in cuneiformUnicode)
-            {
-                rtbOutputSpeech.Text += text + " ";
             }
         }
     }

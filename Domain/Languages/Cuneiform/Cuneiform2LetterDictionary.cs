@@ -46,6 +46,7 @@ public class Cuneiform2LetterDictionary
             { "dj", "?" }, // unknown
             { "do", "\U00012038" },
             { "du", "\U000120D6" },
+            { "ds", "\U000120B8" },
             { "dz", "\U000120B8" }, // CUNEIFORM SIGN DA (for 'd' + 'z')
             { "e ", "\U000120F0" },
             { "eb", "\U000120F0" },

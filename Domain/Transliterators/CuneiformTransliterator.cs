@@ -1,6 +1,4 @@
-﻿using System.Collections.Generic;
-using SumeroAkkadian.CuneiformGenerator.Cuneiform;
-using SumeroAkkadian.CuneiformGenerator.Domain.Interpreters;
+﻿using SumeroAkkadian.CuneiformGenerator.Cuneiform;
 
 namespace SumeroAkkadian.CuneiformGenerator.Domain.Transliterators
 {
@@ -12,7 +10,7 @@ namespace SumeroAkkadian.CuneiformGenerator.Domain.Transliterators
         }
 
         // New method: Extracts syllables by matching 3-letter, then 2-letter keys
-        public static List<string> GetCuneiformSyllables(string text)
+        private static List<string> GetCuneiformSyllables(string text)
         {
             var result = new List<string>();
             var i = 0;

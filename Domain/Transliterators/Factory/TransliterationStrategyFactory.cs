@@ -27,7 +27,7 @@ namespace ArchaicLinguistics.TheTransliterator.Domain.Transliterators.Factory
                 { UnicodeAlphabets.Geez , typeof(GeezTransliterationStrategy) },
                 { UnicodeAlphabets.Kana, typeof(KanaTransliterationStrategy) },
                 { UnicodeAlphabets.Phoenician, typeof(PhoenicianTransliterationStrategy) },
-
+                { UnicodeAlphabets.LinearB, typeof(LinearBTransliterationStrategy) },
             };
         }
 

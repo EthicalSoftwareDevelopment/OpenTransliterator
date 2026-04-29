@@ -58,7 +58,7 @@ namespace ArchaicLinguistics.TheTransliterator.Domain.Interpreters
                 return image;
             }
 
-            catch (Exception e)
+            catch (Exception)
             {
                 Console.WriteLine("Image not found:" + filename);
                 return new Bitmap(40, 40);

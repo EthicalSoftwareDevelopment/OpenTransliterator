@@ -6,6 +6,7 @@ public class GreekDictionary
     public static GreekDictionary InstanceAccessor => Instance;
     public static readonly Dictionary<string, string> UnicodeMap = new Dictionary<string, string>
     {
+        { " ", "\u0387" }, // ανο τελια
         { "a", "\u03B1" }, // α
         { "b", "\u03B2" }, // β
         { "g", "\u03B3" }, // γ

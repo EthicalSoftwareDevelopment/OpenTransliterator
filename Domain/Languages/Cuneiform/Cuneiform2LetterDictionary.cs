@@ -195,6 +195,7 @@ public class Cuneiform2LetterDictionary
         if (UnicodeMap.TryGetValue(syllable, out var result))
         {
             unicodeChar = result;
+
             return true;
         }
 

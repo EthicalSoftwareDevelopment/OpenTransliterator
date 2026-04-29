@@ -9,11 +9,15 @@ public static class EnumHelper
     {
         return Enum.GetValues(typeof(T))
             .Cast<T>()
-            .Select(e => new EnumDescriptionItem
+            .Select(e =>
             {
-                Description = typeof(T).GetField(e.ToString())
-                    .GetCustomAttribute<DescriptionAttribute>()?.Description ?? e.ToString(),
-                Value = e
+                var field = typeof(T).GetField(e.ToString());
+
+                return new EnumDescriptionItem
+                {
+                    Description = field?.GetCustomAttribute<DescriptionAttribute>()?.Description ?? e.ToString(),
+                    Value = e
+                };
             })
             .ToList();
     }

@@ -2,8 +2,10 @@ using ArchaicLinguistics.TheTransliterator.Audio.Synthesizers;
 using ArchaicLinguistics.TheTransliterator.Domain.Enums;
 using ArchaicLinguistics.TheTransliterator.Domain.Transliterators;
 using ArchaicLinguistics.TheTransliterator.Domain.Transliterators.Factory;
+using ArchaicLinguistics.TheTransliterator.Domain.Transliterators.StrategyPatterns;
 using ArchaicLinguistics.TheTransliterator.Domain.Utilities;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace ArchaicLinguistics.TheTransliterator.UI.Forms
 {
@@ -31,7 +33,34 @@ namespace ArchaicLinguistics.TheTransliterator.UI.Forms
             PopulateAndTransliterateSample();
         }
 
-        public MainPageForm() : this(null, null) { }
+        public MainPageForm() : this(CreateDefaultStrategyFactory(), CreateDefaultConfiguration()) { }
+
+        private static IConfiguration CreateDefaultConfiguration()
+        {
+            return new ConfigurationBuilder()
+                .SetBasePath(AppDomain.CurrentDomain.BaseDirectory)
+                .AddJsonFile("appsettings.json", optional: true, reloadOnChange: true)
+                .Build();
+        }
+
+        private static ITransliterationStrategyFactory CreateDefaultStrategyFactory()
+        {
+            var services = new ServiceCollection();
+
+            services.AddSingleton<ITransliterationStrategy, CuneiformTransliterationStrategy>();
+            services.AddSingleton<ITransliterationStrategy, GreekTransliterationStrategy>();
+            services.AddSingleton<ITransliterationStrategy, CyrillicTransliterationStrategy>();
+            services.AddSingleton<CuneiformTransliterationStrategy>();
+            services.AddSingleton<GreekTransliterationStrategy>();
+            services.AddSingleton<CyrillicTransliterationStrategy>();
+            services.AddSingleton<GeezTransliterationStrategy>();
+            services.AddSingleton<KanaTransliterationStrategy>();
+            services.AddSingleton<PhoenicianTransliterationStrategy>();
+            services.AddSingleton<LinearBTransliterationStrategy>();
+
+            var provider = services.BuildServiceProvider();
+            return new TransliterationStrategyFactory(provider, "Cuneiform");
+        }
 
         private void PopulateAndTransliterateSample()
         {

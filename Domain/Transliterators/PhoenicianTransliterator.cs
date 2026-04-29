@@ -34,7 +34,7 @@ namespace ArchaicLinguistics.TheTransliterator.Domain.Transliterators
                 if (i + 1 <= text.Length)
                 {
                     var one = text.Substring(i, 1);
-                    if (Phoenician2LetterDictionary.UnicodeMap.ContainsKey(one))
+                    if (Phoenician1LetterDictionary.UnicodeMap.ContainsKey(one))
                     {
                         result.Add(one);
                         i += 1;
@@ -82,20 +82,31 @@ namespace ArchaicLinguistics.TheTransliterator.Domain.Transliterators
             var i = 0;
             while (i < text.Length)
             {
-                // Try 2-letter match (if any in future)
-                if (i + 2 <= text.Length)
+                if (i + 1 < text.Length && char.IsHighSurrogate(text[i]) && char.IsLowSurrogate(text[i + 1]))
                 {
-                    var two = text.Substring(i, 2);
-                    if (Phoenician2LetterDictionary.ReverseUnicodeMap.TryGetValue(two, out string latin))
+                    var unicodeChar = text.Substring(i, 2);
+
+                    if (Phoenician2LetterDictionary.ReverseUnicodeMap.TryGetValue(unicodeChar, out var latin))
                     {
                         result.Add(latin);
                         i += 2;
                         continue;
                     }
+
+                    if (Phoenician1LetterDictionary.ReverseUnicodeMap.TryGetValue(unicodeChar, out var surrogateLatin1))
+                    {
+                        result.Add(surrogateLatin1);
+                        i += 2;
+                        continue;
+                    }
+
+                    result.Add(unicodeChar);
+                    i += 2;
+                    continue;
                 }
-                // Try 1-letter match
+
                 var one = text.Substring(i, 1);
-                if (Phoenician1LetterDictionary.ReverseUnicodeMap.TryGetValue(one, out string latin1))
+                if (Phoenician1LetterDictionary.ReverseUnicodeMap.TryGetValue(one, out var latin1))
                 {
                     result.Add(latin1);
                 }

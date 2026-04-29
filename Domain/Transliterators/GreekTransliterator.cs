@@ -82,7 +82,7 @@ namespace ArchaicLinguistics.TheTransliterator.Domain.Transliterators
                 if (i + 2 <= text.Length)
                 {
                     var two = text.Substring(i, 2);
-                    if (GreekDictionary.ReverseUnicodeMap.TryGetValue(two, out string latin2))
+                    if (GreekDictionary.ReverseUnicodeMap.TryGetValue(two, out var latin2))
                     {
                         result.Add(latin2);
                         i += 2;
@@ -91,7 +91,7 @@ namespace ArchaicLinguistics.TheTransliterator.Domain.Transliterators
                 }
                 // Try 1-letter match
                 var one = text.Substring(i, 1);
-                if (GreekDictionary.ReverseUnicodeMap.TryGetValue(one, out string latin1))
+                if (GreekDictionary.ReverseUnicodeMap.TryGetValue(one, out var latin1))
                 {
                     result.Add(latin1);
                 }

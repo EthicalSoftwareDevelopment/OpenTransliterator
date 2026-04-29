@@ -64,7 +64,10 @@ namespace ArchaicLinguistics.TheTransliterator.Domain.Transliterators
                 {
                     CuneiformDictionary.InstanceAccessor.TwoLetter.TryGetValue(syllable, out unicodeChar);
                 }
-                else
+                else if (syllable == " ")
+                {
+                    unicodeChar = "\u0387";
+                } else 
                 {
                     unicodeChar = "?";
                 }

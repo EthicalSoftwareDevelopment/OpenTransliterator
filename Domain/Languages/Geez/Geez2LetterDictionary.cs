@@ -49,7 +49,19 @@ public class Geez2LetterDictionary
         {"wu", "\u1207"}
     };
 
-    public static readonly Dictionary<string, string> ReverseUnicodeMap = UnicodeMap.ToDictionary(kvp => kvp.Value, kvp => kvp.Key);
+    public static readonly Dictionary<string, string> ReverseUnicodeMap = CreateReverseUnicodeMap();
+
+    private static Dictionary<string, string> CreateReverseUnicodeMap()
+    {
+        var reverse = new Dictionary<string, string>();
+
+        foreach (var kvp in UnicodeMap)
+        {
+            reverse.TryAdd(kvp.Value, kvp.Key);
+        }
+
+        return reverse;
+    }
 
     private Geez2LetterDictionary()
     {

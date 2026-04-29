@@ -15,6 +15,26 @@ namespace ArchaicLinguistics.TheTransliterator.Tests.Transliterators
             var actual = PhoenicianTransliterator.TransliterateFromUnicodeToLatinEnglish(unicode);
             Assert.Equal(expected, actual);
         }
+
+        [Fact]
+        public void ConvertToUnicode_Aliases_MapToSamePhoenicianGlyphs()
+        {
+            var expected = new List<string> { "\U00010905", "\U00010905", "\U00010909", "\U00010909", "\U00010909" };
+            var actual = PhoenicianTransliterator.TransliterateToUnicode("uwijy");
+
+            Assert.Equal(expected, actual);
+        }
+
+        [Fact]
+        public void ConvertFromUnicodeToLatinEnglish_UsesCanonicalReverseForms_ForAliases()
+        {
+            string unicode = "\U00010905\U00010909\U00010911";
+            var expected = new List<string> { "w", "y", "ts" };
+
+            var actual = PhoenicianTransliterator.TransliterateFromUnicodeToLatinEnglish(unicode);
+
+            Assert.Equal(expected, actual);
+        }
     }
 }
 

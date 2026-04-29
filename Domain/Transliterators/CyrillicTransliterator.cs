@@ -49,7 +49,7 @@ namespace ArchaicLinguistics.TheTransliterator.Domain.Transliterators
             while (i < text.Length)
             {
                 var one = text.Substring(i, 1);
-                if (CyrillicDictionary.ReverseUnicodeMap.TryGetValue(one, out string latinChar))
+                if (CyrillicDictionary.ReverseUnicodeMap.TryGetValue(one, out var latinChar))
                 {
                     result.Add(latinChar);
                 }

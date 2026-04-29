@@ -2,6 +2,6 @@
 
 public class EnumDescriptionItem
 {
-    public string Description { get; set; }
-    public object Value { get; set; }
+    public string Description { get; set; } = string.Empty;
+    public object Value { get; set; } = string.Empty;
 }

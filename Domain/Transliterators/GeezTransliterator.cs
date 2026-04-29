@@ -67,22 +67,27 @@ namespace ArchaicLinguistics.TheTransliterator.Domain.Transliterators
             var unicodeList = new List<string>();
             foreach (var syllable in syllables)
             {
-                string unicodeChar;
+                var unicodeChar = "?";
                 if (syllable.Length == 3)
                 {
-                    Geez3LetterDictionary.UnicodeMap.TryGetValue(syllable, out unicodeChar);
+                    if (Geez3LetterDictionary.UnicodeMap.TryGetValue(syllable, out var mapped))
+                    {
+                        unicodeChar = mapped;
+                    }
                 }
                 else if (syllable.Length == 2)
                 {
-                    Geez2LetterDictionary.UnicodeMap.TryGetValue(syllable, out unicodeChar);
+                    if (Geez2LetterDictionary.UnicodeMap.TryGetValue(syllable, out var mapped))
+                    {
+                        unicodeChar = mapped;
+                    }
                 }
                 else if (syllable.Length == 1)
                 {
-                    Geez1LetterDictionary.UnicodeMap.TryGetValue(syllable, out unicodeChar);
-                }
-                else
-                {
-                    unicodeChar = "?";
+                    if (Geez1LetterDictionary.UnicodeMap.TryGetValue(syllable, out var mapped))
+                    {
+                        unicodeChar = mapped;
+                    }
                 }
 
                 unicodeList.Add(unicodeChar);
@@ -97,41 +102,31 @@ namespace ArchaicLinguistics.TheTransliterator.Domain.Transliterators
             var i = 0;
             while (i < text.Length)
             {
-                // Try 3-char Unicode (surrogate pairs)
-                if (i + 2 < text.Length && char.IsHighSurrogate(text[i]) && char.IsLowSurrogate(text[i + 1]))
-                {
-                    var unicode = char.ConvertToUtf32(text, i).ToString("X");
-                    var codepoint = char.ConvertToUtf32(text, i);
-                    var unicodeStr = char.ConvertFromUtf32(codepoint);
-                    if (Geez3LetterDictionary.ReverseUnicodeMap.TryGetValue(unicodeStr, out var three))
-                    {
-                        result.Add(three);
-                        i += unicodeStr.Length;
-                        continue;
-                    }
-                    if (Geez2LetterDictionary.ReverseUnicodeMap.TryGetValue(unicodeStr, out var two))
-                    {
-                        result.Add(two);
-                        i += unicodeStr.Length;
-                        continue;
-                    }
-                    if (Geez1LetterDictionary.ReverseUnicodeMap.TryGetValue(unicodeStr, out var one))
-                    {
-                        result.Add(one);
-                        i += unicodeStr.Length;
-                        continue;
-                    }
-                }
-                // Try 1-char Unicode
-                var single = text.Substring(i, 1);
-                if (Geez1LetterDictionary.ReverseUnicodeMap.TryGetValue(single, out var oneLetter))
+                var unicodeChar = text.Substring(i, 1);
+
+                if (Geez1LetterDictionary.ReverseUnicodeMap.TryGetValue(unicodeChar, out var oneLetter))
                 {
                     result.Add(oneLetter);
                     i += 1;
                     continue;
                 }
+
+                if (Geez2LetterDictionary.ReverseUnicodeMap.TryGetValue(unicodeChar, out var twoLetter))
+                {
+                    result.Add(twoLetter);
+                    i += 1;
+                    continue;
+                }
+
+                if (Geez3LetterDictionary.ReverseUnicodeMap.TryGetValue(unicodeChar, out var threeLetter))
+                {
+                    result.Add(threeLetter);
+                    i += 1;
+                    continue;
+                }
+
                 // No match, add as is
-                result.Add(single);
+                result.Add(unicodeChar);
                 i += 1;
             }
             return result;

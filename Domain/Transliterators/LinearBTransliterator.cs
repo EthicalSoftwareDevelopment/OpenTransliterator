@@ -82,20 +82,31 @@ namespace ArchaicLinguistics.TheTransliterator.Domain.Transliterators
             var i = 0;
             while (i < text.Length)
             {
-                // Try 2-letter match
-                if (i + 2 <= text.Length)
+                if (i + 1 < text.Length && char.IsHighSurrogate(text[i]) && char.IsLowSurrogate(text[i + 1]))
                 {
-                    var two = text.Substring(i, 2);
-                    if (LinearB2LetterDictionary.ReverseUnicodeMap.TryGetValue(two, out string latin2))
+                    var unicodeChar = text.Substring(i, 2);
+
+                    if (LinearB2LetterDictionary.ReverseUnicodeMap.TryGetValue(unicodeChar, out var latin2))
                     {
                         result.Add(latin2);
                         i += 2;
                         continue;
                     }
+
+                    if (LinearB1LetterDictionary.ReverseUnicodeMap.TryGetValue(unicodeChar, out var surrogateLatin1))
+                    {
+                        result.Add(surrogateLatin1);
+                        i += 2;
+                        continue;
+                    }
+
+                    result.Add(unicodeChar);
+                    i += 2;
+                    continue;
                 }
-                // Try 1-letter match
+
                 var one = text.Substring(i, 1);
-                if (LinearB1LetterDictionary.ReverseUnicodeMap.TryGetValue(one, out string latin1))
+                if (LinearB1LetterDictionary.ReverseUnicodeMap.TryGetValue(one, out var latin1))
                 {
                     result.Add(latin1);
                 }

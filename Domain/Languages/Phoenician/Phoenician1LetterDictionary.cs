@@ -6,6 +6,7 @@ public class Phoenician1LetterDictionary
     public static Phoenician1LetterDictionary InstanceAccessor => Instance;
     public static readonly Dictionary<string, string> UnicodeMap = new Dictionary<string, string>
     {
+        {" ", "\u0387" }, // ανο τελια in absence of Phoenecian equivalent
         {"a", "\U00010900"}, // Aleph
         {"b", "\U00010901"}, // Beth
         {"c", "\U00010911"}, // Tsade (ṣ)
@@ -13,6 +14,7 @@ public class Phoenician1LetterDictionary
         {"e", "\U0001090F"}, // Ayin (ʿ)
         {"g", "\U00010902"}, // Gimel
         {"h", "\U00010904"}, // He
+        {"i", "\U00010909"}, // I as Yodh
         {"j", "\U00010909"}, // J as Yodh
         {"k", "\U0001090A"}, // Kaph
         {"l", "\U0001090B"}, // Lamedh
@@ -22,9 +24,7 @@ public class Phoenician1LetterDictionary
         {"q", "\U00010912"}, // Qoph
         {"r", "\U00010913"}, // Resh
         {"s", "\U0001090E"}, // Samekh
-        {"sh", "\U00010914"}, // Shin (š)
         {"t", "\U00010908"}, // Teth
-        {"th", "\U00010915"}, // Taw (t2)
         {"u", "\U00010905"}, // U as Waw
         {"w", "\U00010905"}, // Waw
         {"x", "\U00010907"}, // Heth
@@ -32,7 +32,29 @@ public class Phoenician1LetterDictionary
         {"z", "\U00010906"}  // Zayin
     };
 
-    public static readonly Dictionary<string, string> ReverseUnicodeMap = UnicodeMap.ToDictionary(kvp => kvp.Value, kvp => kvp.Key);
+    public static readonly Dictionary<string, string> ReverseUnicodeMap = new Dictionary<string, string>
+    {
+        { "\U00010900", "a" },
+        { "\U00010901", "b" },
+        { "\U00010902", "g" },
+        { "\U00010903", "d" },
+        { "\U00010904", "h" },
+        { "\U00010905", "w" }, // canonical reverse form; "u" remains a forward alias
+        { "\U00010906", "z" },
+        { "\U00010907", "x" },
+        { "\U00010908", "t" },
+        { "\U00010909", "y" }, // canonical reverse form; "j" remains a forward alias
+        { "\U0001090A", "k" },
+        { "\U0001090B", "l" },
+        { "\U0001090C", "m" },
+        { "\U0001090D", "n" },
+        { "\U0001090E", "s" },
+        { "\U0001090F", "e" },
+        { "\U00010910", "p" },
+        { "\U00010911", "c" },
+        { "\U00010912", "q" },
+        { "\U00010913", "r" }
+    };
 
     private Phoenician1LetterDictionary()
     {

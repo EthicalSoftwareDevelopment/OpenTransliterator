@@ -67,22 +67,27 @@ namespace ArchaicLinguistics.TheTransliterator.Domain.Transliterators
             var unicodeList = new List<string>();
             foreach (var syllable in syllables)
             {
-                string unicodeChar;
+                var unicodeChar = "?";
                 if (syllable.Length == 3)
                 {
-                    Kana3LetterDictionary.UnicodeMap.TryGetValue(syllable, out unicodeChar);
+                    if (Kana3LetterDictionary.UnicodeMap.TryGetValue(syllable, out var mapped))
+                    {
+                        unicodeChar = mapped;
+                    }
                 }
                 else if (syllable.Length == 2)
                 {
-                    Kana2LetterDictionary.UnicodeMap.TryGetValue(syllable, out unicodeChar);
+                    if (Kana2LetterDictionary.UnicodeMap.TryGetValue(syllable, out var mapped))
+                    {
+                        unicodeChar = mapped;
+                    }
                 }
                 else if (syllable.Length == 1)
                 {
-                    Kana1LetterDictionary.UnicodeMap.TryGetValue(syllable, out unicodeChar);
-                }
-                else
-                {
-                    unicodeChar = "?";
+                    if (Kana1LetterDictionary.UnicodeMap.TryGetValue(syllable, out var mapped))
+                    {
+                        unicodeChar = mapped;
+                    }
                 }
 
                 unicodeList.Add(unicodeChar);
@@ -97,31 +102,25 @@ namespace ArchaicLinguistics.TheTransliterator.Domain.Transliterators
             var i = 0;
             while (i < text.Length)
             {
-                // Try 3-letter match
-                if (i + 3 <= text.Length)
-                {
-                    var three = text.Substring(i, 3);
-                    if (Kana3LetterDictionary.ReverseUnicodeMap.TryGetValue(three, out string latin3))
-                    {
-                        result.Add(latin3);
-                        i += 3;
-                        continue;
-                    }
-                }
-                // Try 2-letter match
+                // Try 2-character kana digraphs (e.g. きゃ)
                 if (i + 2 <= text.Length)
                 {
-                    var two = text.Substring(i, 2);
-                    if (Kana2LetterDictionary.ReverseUnicodeMap.TryGetValue(two, out string latin2))
+                    var twoCharKana = text.Substring(i, 2);
+                    if (Kana3LetterDictionary.ReverseUnicodeMap.TryGetValue(twoCharKana, out var latin3))
                     {
-                        result.Add(latin2);
+                        result.Add(latin3);
                         i += 2;
                         continue;
                     }
                 }
-                // Try 1-letter match
+
                 var one = text.Substring(i, 1);
-                if (Kana1LetterDictionary.ReverseUnicodeMap.TryGetValue(one, out string latin1))
+
+                if (Kana2LetterDictionary.ReverseUnicodeMap.TryGetValue(one, out var latin2))
+                {
+                    result.Add(latin2);
+                }
+                else if (Kana1LetterDictionary.ReverseUnicodeMap.TryGetValue(one, out var latin1))
                 {
                     result.Add(latin1);
                 }

@@ -1,1 +1,8 @@
 ﻿/.idea/.idea.ArchaicLinguistics.TheTransliterator/.idea/.name
+# Ignore NuGet-generated files
+*.csproj.nuget
+*.csproj.nuget.*
+project.assets.json
+project.nuget.cache
+project.packagespec.json
+rider.project.restore.info

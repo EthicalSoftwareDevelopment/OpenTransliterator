@@ -1,4 +1,6 @@
-﻿namespace ArchaicLinguistics.TheTransliterator.Domain.Languages.Cuneiform;
+﻿using ArchaicLinguistics.TheTransliterator.Domain.Utilities;
+
+namespace ArchaicLinguistics.TheTransliterator.Domain.Languages.Cuneiform;
 
 // Singleton for 2-letter keys
 public class Cuneiform2LetterDictionary
@@ -182,9 +184,7 @@ public class Cuneiform2LetterDictionary
     };
 
         public static readonly Dictionary<string, string> ReverseUnicodeMap =
-            UnicodeMap
-                .GroupBy(kvp => kvp.Value)
-                .ToDictionary(g => g.Key, g => g.First().Key);
+            ReverseUnicodeMapBuilder.Build(UnicodeMap, valuesToSkip: new[] { "?" });
 
     private Cuneiform2LetterDictionary()
     {

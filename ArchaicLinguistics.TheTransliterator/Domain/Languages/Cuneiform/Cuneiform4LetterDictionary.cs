@@ -1,4 +1,6 @@
-﻿namespace ArchaicLinguistics.TheTransliterator.Cuneiform;
+﻿using ArchaicLinguistics.TheTransliterator.Domain.Utilities;
+
+namespace ArchaicLinguistics.TheTransliterator.Domain.Languages.Cuneiform;
 
 // Singleton for 3-letter keys
 public class Cuneiform4LetterDictionary
@@ -10,7 +12,7 @@ public class Cuneiform4LetterDictionary
         { "weir", "\U000120BB" }, // Placeholder: CUNEIFORM SIGN IR (review, truncated to 3 letters if needed)
     };
 
-    public static readonly Dictionary<string, string> ReverseUnicodeMap = UnicodeMap.ToDictionary(kvp => kvp.Value, kvp => kvp.Key);
+    public static readonly Dictionary<string, string> ReverseUnicodeMap = ReverseUnicodeMapBuilder.Build(UnicodeMap);
 
     private Cuneiform4LetterDictionary()
     {

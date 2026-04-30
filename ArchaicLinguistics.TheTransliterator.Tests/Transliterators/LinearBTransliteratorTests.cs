@@ -15,6 +15,17 @@ namespace ArchaicLinguistics.TheTransliterator.Tests.Transliterators
             var actual = LinearBTransliterator.TransliterateFromUnicodeToLatinEnglish(unicode);
             Assert.Equal(expected, actual);
         }
+
+        [Fact]
+        public void ConvertFromUnicodeToLatinEnglish_HandlesMixedSyllableLengths()
+        {
+            string unicode = "\U00010034\U00010000\U00010039";
+            var expected = new List<string> { "wa", "a", "ze" };
+
+            var actual = LinearBTransliterator.TransliterateFromUnicodeToLatinEnglish(unicode);
+
+            Assert.Equal(expected, actual);
+        }
     }
 }
 

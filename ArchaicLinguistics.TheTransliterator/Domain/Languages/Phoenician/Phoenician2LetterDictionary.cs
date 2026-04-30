@@ -1,4 +1,6 @@
-﻿namespace ArchaicLinguistics.TheTransliterator.Domain.Languages.Phoenician;
+﻿using ArchaicLinguistics.TheTransliterator.Domain.Utilities;
+
+namespace ArchaicLinguistics.TheTransliterator.Domain.Languages.Phoenician;
 
 public class Phoenician2LetterDictionary
 {
@@ -11,7 +13,7 @@ public class Phoenician2LetterDictionary
         {"th", "\U00010915"}  // Taw
     };
 
-    public static readonly Dictionary<string, string> ReverseUnicodeMap = UnicodeMap.ToDictionary(kvp => kvp.Value, kvp => kvp.Key);
+    public static readonly Dictionary<string, string> ReverseUnicodeMap = ReverseUnicodeMapBuilder.Build(UnicodeMap);
 
     private Phoenician2LetterDictionary()
     {

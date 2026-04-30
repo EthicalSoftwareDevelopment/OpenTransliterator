@@ -15,6 +15,17 @@ namespace ArchaicLinguistics.TheTransliterator.Tests.Transliterators
             var actual = KanaTransliterator.TransliterateFromUnicodeToLatinEnglish(unicode);
             Assert.Equal(expected, actual);
         }
+
+        [Fact]
+        public void ConvertFromUnicodeToLatinEnglish_HandlesDigraphsAndCanonicalTwoLetterForms()
+        {
+            string unicode = "じゃじゅじょぢづ";
+            var expected = new List<string> { "ja", "ju", "jo", "di", "du" };
+
+            var actual = KanaTransliterator.TransliterateFromUnicodeToLatinEnglish(unicode);
+
+            Assert.Equal(expected, actual);
+        }
     }
 }
 

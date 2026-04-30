@@ -1,4 +1,6 @@
-﻿namespace ArchaicLinguistics.TheTransliterator.Domain.Languages.Geez;
+﻿using ArchaicLinguistics.TheTransliterator.Domain.Utilities;
+
+namespace ArchaicLinguistics.TheTransliterator.Domain.Languages.Geez;
 
 public class Geez3LetterDictionary
 {
@@ -23,7 +25,7 @@ public class Geez3LetterDictionary
         {"wee", "\u120A"}
     };
 
-    public static readonly Dictionary<string, string> ReverseUnicodeMap = UnicodeMap.ToDictionary(kvp => kvp.Value, kvp => kvp.Key);
+    public static readonly Dictionary<string, string> ReverseUnicodeMap = ReverseUnicodeMapBuilder.Build(UnicodeMap);
 
     private Geez3LetterDictionary()
     {

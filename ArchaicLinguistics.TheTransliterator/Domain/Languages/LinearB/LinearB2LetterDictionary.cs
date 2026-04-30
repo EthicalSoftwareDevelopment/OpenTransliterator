@@ -1,5 +1,4 @@
-﻿using System.Collections.Generic;
-using System.Linq;
+﻿using ArchaicLinguistics.TheTransliterator.Domain.Utilities;
 
 namespace ArchaicLinguistics.TheTransliterator.Domain.Languages.LinearB;
 
@@ -65,7 +64,7 @@ public class LinearB2LetterDictionary
         {"zo", "\U0001003A"}  // Linear B Syllable B036 ZO
     };
 
-    public static readonly Dictionary<string, string> ReverseUnicodeMap = UnicodeMap.ToDictionary(kvp => kvp.Value, kvp => kvp.Key);
+    public static readonly Dictionary<string, string> ReverseUnicodeMap = ReverseUnicodeMapBuilder.Build(UnicodeMap);
 
     private LinearB2LetterDictionary()
     {

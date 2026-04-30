@@ -1,4 +1,6 @@
-﻿namespace ArchaicLinguistics.TheTransliterator.Domain.Languages.Kana;
+﻿using ArchaicLinguistics.TheTransliterator.Domain.Utilities;
+
+namespace ArchaicLinguistics.TheTransliterator.Domain.Languages.Kana;
 
 public static class Kana3LetterDictionary
 {
@@ -17,5 +19,5 @@ public static class Kana3LetterDictionary
         {"pya", "ぴゃ"}, {"pyu", "ぴゅ"}, {"pyo", "ぴょ"}
     };
 
-    public static readonly Dictionary<string, string> ReverseUnicodeMap = UnicodeMap.ToDictionary(kvp => kvp.Value, kvp => kvp.Key);
+    public static readonly Dictionary<string, string> ReverseUnicodeMap = ReverseUnicodeMapBuilder.Build(UnicodeMap);
 }

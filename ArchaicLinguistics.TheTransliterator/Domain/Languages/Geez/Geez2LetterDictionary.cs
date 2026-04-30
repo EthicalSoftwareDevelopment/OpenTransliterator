@@ -1,4 +1,6 @@
-﻿namespace ArchaicLinguistics.TheTransliterator.Domain.Languages.Geez;
+﻿using ArchaicLinguistics.TheTransliterator.Domain.Utilities;
+
+namespace ArchaicLinguistics.TheTransliterator.Domain.Languages.Geez;
 
 public class Geez2LetterDictionary
 {
@@ -48,19 +50,7 @@ public class Geez2LetterDictionary
         {"wu", "\u1207"}
     };
 
-    public static readonly Dictionary<string, string> ReverseUnicodeMap = CreateReverseUnicodeMap();
-
-    private static Dictionary<string, string> CreateReverseUnicodeMap()
-    {
-        var reverse = new Dictionary<string, string>();
-
-        foreach (var kvp in UnicodeMap)
-        {
-            reverse.TryAdd(kvp.Value, kvp.Key);
-        }
-
-        return reverse;
-    }
+    public static readonly Dictionary<string, string> ReverseUnicodeMap = ReverseUnicodeMapBuilder.Build(UnicodeMap);
 
     private Geez2LetterDictionary()
     {

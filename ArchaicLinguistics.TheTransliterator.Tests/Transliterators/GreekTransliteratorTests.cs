@@ -15,6 +15,17 @@ namespace ArchaicLinguistics.TheTransliterator.Tests.Transliterators
             var actual = GreekTransliterator.TransliterateFromUnicodeToLatinEnglish(unicode);
             Assert.Equal(expected, actual);
         }
+
+        [Fact]
+        public void ConvertFromUnicodeToLatinEnglish_ReturnsConfiguredCanonicalForms()
+        {
+            string unicode = "\u03B8\u03C7\u03C8\u03C9\u0387";
+            var expected = new List<string> { "q", "c", "y", "w", " " };
+
+            var actual = GreekTransliterator.TransliterateFromUnicodeToLatinEnglish(unicode);
+
+            Assert.Equal(expected, actual);
+        }
     }
 }
 

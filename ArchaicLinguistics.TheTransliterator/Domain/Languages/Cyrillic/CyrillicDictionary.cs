@@ -1,4 +1,6 @@
-﻿namespace ArchaicLinguistics.TheTransliterator.Domain.Languages.Cyrillic;
+﻿using ArchaicLinguistics.TheTransliterator.Domain.Utilities;
+
+namespace ArchaicLinguistics.TheTransliterator.Domain.Languages.Cyrillic;
 
 // Singleton for 2-letter keys
 public class CyrillicDictionary
@@ -14,5 +16,5 @@ public class CyrillicDictionary
         {"sh", "\u0448"}, {"shch", "\u0449"}, {"y", "\u044B"}, {"'", "\u044C"},
         {"e'", "\u044D"}, {"yu", "\u044E"}, {"ya", "\u044F"}
     };
-    public static readonly Dictionary<string, string> ReverseUnicodeMap = UnicodeMap.ToDictionary(kvp => kvp.Value, kvp => kvp.Key);
+    public static readonly Dictionary<string, string> ReverseUnicodeMap = ReverseUnicodeMapBuilder.Build(UnicodeMap);
 }

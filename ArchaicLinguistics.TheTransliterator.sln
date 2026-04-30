@@ -3,7 +3,7 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.11.35327.3
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ArchaicLinguistics.TheTransliterator", "ArchaicLinguistics.TheTransliterator.csproj", "{C4124A84-6C80-4148-A1A4-26B7156C29EA}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ArchaicLinguistics.TheTransliterator", "ArchaicLinguistics.TheTransliterator\ArchaicLinguistics.TheTransliterator.csproj", "{C4124A84-6C80-4148-A1A4-26B7156C29EA}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ArchaicLinguistics.TheTransliterator.Tests", "ArchaicLinguistics.TheTransliterator.Tests\ArchaicLinguistics.TheTransliterator.Tests.csproj", "{BDC55AAE-042F-4A82-9C51-84809309BA9F}"
 EndProject

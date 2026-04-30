@@ -1,6 +1,6 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup>
-    <None Update="appsettings.json">
+    <None Include="..\appsettings.json" Link="appsettings.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
   </ItemGroup>
@@ -14,8 +14,14 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Remove="ArchaicLinguistics.TheTransliterator.Tests\**\*.cs" />
-    <Compile Remove="artifacts\**\*.cs" />
+    <Compile Remove="ArchaicLinguistics.TheTransliterator.Tests\**" />
+    <EmbeddedResource Remove="ArchaicLinguistics.TheTransliterator.Tests\**" />
+    <None Remove="ArchaicLinguistics.TheTransliterator.Tests\**" />
+    <Content Remove="ArchaicLinguistics.TheTransliterator.Tests\**" />
+    <Compile Remove="artifacts\**" />
+    <EmbeddedResource Remove="artifacts\**" />
+    <None Remove="artifacts\**" />
+    <Content Remove="artifacts\**" />
   </ItemGroup>
 
   <ItemGroup>
@@ -29,8 +35,5 @@
   </ItemGroup>
 
 
-  <ItemGroup>
-    <Folder Include="Audio\" />
-  </ItemGroup>
 
 </Project>

@@ -43,7 +43,6 @@ public class Geez2LetterDictionary
         {"to", "\u1276"},
         {"tu", "\u1272"},
         {"wa", "\u1206"},
-        {"we", "\u120B"},
         {"wi", "\u1208"},
         {"wo", "\u12CE"},
         {"wu", "\u1207"}

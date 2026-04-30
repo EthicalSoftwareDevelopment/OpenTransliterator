@@ -26,7 +26,7 @@ public class Phoenician1LetterDictionary
         {"s", "\U0001090E"}, // Samekh
         {"t", "\U00010908"}, // Teth
         {"u", "\U00010905"}, // U as Waw
-        {"w", "\U00010905"}, // Waw
+        {"w", "\U00010905"}, // W as Waw
         {"x", "\U00010907"}, // Heth
         {"y", "\U00010909"}, // Yodh
         {"z", "\U00010906"}  // Zayin
